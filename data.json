@@ -1,0 +1,762 @@
+{
+ "programs": [
+  {
+   "code": "200.B1",
+   "name": {
+    "zh": "自然科学",
+    "en": "Science (Sciences de la nature)",
+    "fr": "Sciences de la nature"
+   },
+   "prereq": {
+    "zh": "数学 TS/SN 5 年级 + 化学 5 + 物理 5",
+    "en": "Math TS/SN sec.5 + Chemistry sec.5 + Physics sec.5",
+    "fr": "Math TS/SN 5e + chimie 5e + physique 5e"
+   }
+  },
+  {
+   "code": "200.C1",
+   "name": {
+    "zh": "计算机科学与数学",
+    "en": "Computer Science & Mathematics",
+    "fr": "Sciences informatiques et mathématiques"
+   },
+   "prereq": {
+    "zh": "数学 TS/SN 5 年级 + 化学 5 + 物理 5",
+    "en": "Math TS/SN sec.5 + Chemistry sec.5 + Physics sec.5",
+    "fr": "Math TS/SN 5e + chimie 5e + physique 5e"
+   }
+  },
+  {
+   "code": "300.M0",
+   "name": {
+    "zh": "人文科学",
+    "en": "Social Science (Sciences humaines)",
+    "fr": "Sciences humaines"
+   },
+   "prereq": {
+    "zh": "数学 CST 4 年级（带数学方向 300.M1 需 TS/SN 5）",
+    "en": "Math CST sec.4 (300.M1 with math: TS/SN sec.5)",
+    "fr": "Math CST 4e (300.M1 avec maths : TS/SN 5e)"
+   }
+  },
+  {
+   "code": "500.A1",
+   "name": {
+    "zh": "艺术、文学与传播",
+    "en": "Arts, Literature & Communication",
+    "fr": "Arts, lettres et communication"
+   },
+   "prereq": {
+    "zh": "一般无特定先修课",
+    "en": "No specific prerequisites",
+    "fr": "Aucun préalable précis"
+   }
+  },
+  {
+   "code": "700.B0",
+   "name": {
+    "zh": "历史与文明",
+    "en": "History & Civilization",
+    "fr": "Histoire et civilisation"
+   },
+   "prereq": {
+    "zh": "数学 CST 4 年级",
+    "en": "Math CST sec.4",
+    "fr": "Math CST 4e"
+   }
+  },
+  {
+   "code": "700.AS",
+   "name": {
+    "zh": "文理（Arts and Sciences）",
+    "en": "Arts and Sciences",
+    "fr": "Arts et sciences"
+   },
+   "prereq": {
+    "zh": "数学 TS/SN 5 + 化学 5 + 物理 5",
+    "en": "Math TS/SN sec.5 + Chemistry + Physics sec.5",
+    "fr": "Math TS/SN 5e + chimie + physique 5e"
+   }
+  },
+  {
+   "code": "700.B2",
+   "name": {
+    "zh": "博雅教育（Liberal Arts）",
+    "en": "Liberal Arts",
+    "fr": "Arts libéraux"
+   },
+   "prereq": {
+    "zh": "一般无特定先修课",
+    "en": "No specific prerequisites",
+    "fr": "Aucun préalable précis"
+   }
+  }
+ ],
+ "schools": [
+  {
+   "name": "Collège Ahuntsic",
+   "lang": "fr",
+   "city": "Montréal (Ahuntsic)",
+   "website": "https://www.collegeahuntsic.qc.ca",
+   "sram": true,
+   "programs": [
+    {
+     "code": "200.B1",
+     "scoreNote": {
+      "zh": "2025秋第1轮全部录取（无分数线）",
+      "en": "All admitted round 1, fall 2025",
+      "fr": "Tous admis au 1er tour, automne 2025"
+     },
+     "scoreSource": "https://www.collegeahuntsic.qc.ca/documents/5c367014-e90f-4178-bcd5-b264ae10091a.pdf"
+    },
+    {
+     "code": "300.M0",
+     "scoreNote": {
+      "zh": "2025秋第1轮全部录取（无分数线）",
+      "en": "All admitted round 1, fall 2025",
+      "fr": "Tous admis au 1er tour, automne 2025"
+     },
+     "scoreSource": "https://www.collegeahuntsic.qc.ca/documents/5c367014-e90f-4178-bcd5-b264ae10091a.pdf"
+    },
+    {
+     "code": "500.A1",
+     "scoreNote": {
+      "zh": "2025秋第1轮全部录取（无分数线）",
+      "en": "All admitted round 1, fall 2025",
+      "fr": "Tous admis au 1er tour, automne 2025"
+     },
+     "scoreSource": "https://www.collegeahuntsic.qc.ca/documents/5c367014-e90f-4178-bcd5-b264ae10091a.pdf"
+    },
+    {
+     "code": "700.B0",
+     "scoreNote": {
+      "zh": "2025秋第1轮全部录取（无分数线）",
+      "en": "All admitted round 1, fall 2025",
+      "fr": "Tous admis au 1er tour, automne 2025"
+     },
+     "scoreSource": "https://www.collegeahuntsic.qc.ca/documents/5c367014-e90f-4178-bcd5-b264ae10091a.pdf"
+    }
+   ],
+   "openHouse": {
+    "date": "2027-01-28",
+    "url": "https://www.collegeahuntsic.qc.ca",
+    "source": "https://lecarrefour.cssp.gouv.qc.ca/files/2016/01/Calendrier-des-portes-ouvertes-2026-2027.pdf"
+   }
+  },
+  {
+   "name": "Cégep André-Laurendeau",
+   "lang": "fr",
+   "city": "Montréal (LaSalle)",
+   "website": "https://claurendeau.qc.ca",
+   "sram": true,
+   "programs": [
+    {
+     "code": "200.B1"
+    },
+    {
+     "code": "300.M0"
+    },
+    {
+     "code": "500.A1"
+    }
+   ],
+   "openHouse": {
+    "date": "2027-02-01",
+    "url": "https://claurendeau.qc.ca",
+    "source": "https://lecarrefour.cssp.gouv.qc.ca/files/2016/01/Calendrier-des-portes-ouvertes-2026-2027.pdf"
+   }
+  },
+  {
+   "name": "Collège de Bois-de-Boulogne",
+   "lang": "fr",
+   "city": "Montréal (Ahuntsic)",
+   "website": "https://www.bdeb.qc.ca",
+   "sram": true,
+   "programs": [
+    {
+     "code": "200.B1"
+    },
+    {
+     "code": "300.M0"
+    },
+    {
+     "code": "500.A1"
+    },
+    {
+     "code": "200.C1"
+    }
+   ],
+   "openHouse": {
+    "date": "2026-11-30",
+    "url": "https://www.bdeb.qc.ca",
+    "source": "https://lecarrefour.cssp.gouv.qc.ca/files/2016/01/Calendrier-des-portes-ouvertes-2026-2027.pdf"
+   }
+  },
+  {
+   "name": "Dawson College",
+   "lang": "en",
+   "city": "Montréal (Westmount)",
+   "website": "https://www.dawsoncollege.qc.ca",
+   "sram": false,
+   "programs": [
+    {
+     "code": "200.B1"
+    },
+    {
+     "code": "300.M0"
+    },
+    {
+     "code": "500.A1"
+    },
+    {
+     "code": "200.C1"
+    }
+   ],
+   "openHouse": {},
+   "note": {
+    "zh": "不走 SRAM，学校官网直接申请",
+    "en": "Not in SRAM — apply on Dawson's site",
+    "fr": "Hors SRAM — demande sur le site de Dawson"
+   }
+  },
+  {
+   "name": "Cégep Édouard-Montpetit",
+   "lang": "fr",
+   "city": "Longueuil",
+   "website": "https://www.cegepmontpetit.ca",
+   "sram": true,
+   "programs": [
+    {
+     "code": "200.B1"
+    },
+    {
+     "code": "300.M0"
+    },
+    {
+     "code": "500.A1"
+    },
+    {
+     "code": "200.C1"
+    }
+   ],
+   "openHouse": {
+    "date": "2027-02-04",
+    "url": "https://www.cegepmontpetit.ca",
+    "source": "https://lecarrefour.cssp.gouv.qc.ca/files/2016/01/Calendrier-des-portes-ouvertes-2026-2027.pdf"
+   }
+  },
+  {
+   "name": "École nationale d'aérotechnique (ÉNA)",
+   "lang": "fr",
+   "city": "Longueuil (Saint-Hubert)",
+   "website": "https://www.ena.ca",
+   "sram": true,
+   "programs": [],
+   "openHouse": {},
+   "note": {
+    "zh": "航空技术类专业为主",
+    "en": "Aviation technical programs",
+    "fr": "Programmes techniques en aéronautique"
+   }
+  },
+  {
+   "name": "Cégep Gérald-Godin",
+   "lang": "fr",
+   "city": "Montréal (Sainte-Geneviève)",
+   "website": "https://www.cgodin.qc.ca",
+   "sram": true,
+   "programs": [
+    {
+     "code": "200.B1",
+     "score": 80,
+     "scoreYear": "2026秋",
+     "scoreSource": "https://www.cgodin.qc.ca/programme/sciences-de-la-nature/",
+     "contingent": true
+    },
+    {
+     "code": "300.M0",
+     "score": 69,
+     "scoreYear": "2026秋",
+     "scoreSource": "https://www.cgodin.qc.ca/nos-programmes/nos-programmes-pre-universitaires/sciences-humaines/sciences-humaines-monde-et-citoyennete/",
+     "contingent": true
+    },
+    {
+     "code": "500.A1",
+     "score": 70,
+     "scoreYear": "2026秋",
+     "scoreSource": "https://www.cgodin.qc.ca/nos-programmes/nos-programmes-pre-universitaires/arts-lettres-et-communication/",
+     "contingent": true
+    },
+    {
+     "code": "200.C1",
+     "score": 77,
+     "scoreYear": "2026秋",
+     "scoreSource": "https://www.cgodin.qc.ca/nos-programmes/nos-programmes-pre-universitaires/sciences-informatiques-et-mathematiques/",
+     "contingent": true
+    }
+   ],
+   "openHouse": {}
+  },
+  {
+   "name": "John Abbott College",
+   "lang": "en",
+   "city": "Sainte-Anne-de-Bellevue",
+   "website": "https://www.johnabbott.qc.ca",
+   "sram": true,
+   "programs": [
+    {
+     "code": "200.B1"
+    },
+    {
+     "code": "300.M0"
+    },
+    {
+     "code": "500.A1"
+    },
+    {
+     "code": "200.C1"
+    }
+   ],
+   "openHouse": {}
+  },
+  {
+   "name": "Cégep régional de Lanaudière à Joliette",
+   "lang": "fr",
+   "city": "Joliette",
+   "website": "https://cegep-lanaudiere.qc.ca/joliette",
+   "sram": true,
+   "programs": [
+    {
+     "code": "200.B1"
+    },
+    {
+     "code": "300.M0"
+    },
+    {
+     "code": "500.A1"
+    }
+   ],
+   "openHouse": {}
+  },
+  {
+   "name": "Cégep régional de Lanaudière à L'Assomption",
+   "lang": "fr",
+   "city": "L'Assomption",
+   "website": "https://cegep-lanaudiere.qc.ca/lassomption",
+   "sram": true,
+   "programs": [
+    {
+     "code": "200.B1"
+    },
+    {
+     "code": "300.M0"
+    },
+    {
+     "code": "500.A1"
+    }
+   ],
+   "openHouse": {}
+  },
+  {
+   "name": "Cégep régional de Lanaudière à Terrebonne",
+   "lang": "fr",
+   "city": "Terrebonne",
+   "website": "https://cegep-lanaudiere.qc.ca/terrebonne",
+   "sram": true,
+   "programs": [
+    {
+     "code": "200.B1"
+    },
+    {
+     "code": "300.M0"
+    },
+    {
+     "code": "500.A1"
+    }
+   ],
+   "openHouse": {}
+  },
+  {
+   "name": "Collège Lionel-Groulx",
+   "lang": "fr",
+   "city": "Sainte-Thérèse",
+   "website": "https://www.clg.qc.ca",
+   "sram": true,
+   "programs": [
+    {
+     "code": "200.B1",
+     "score": 72.4,
+     "scoreYear": "2026秋",
+     "scoreSource": "https://clg.qc.ca/wp-content/uploads/2026/10/Statistiques-dadmission-A26.pdf",
+     "contingent": true
+    },
+    {
+     "code": "300.M0",
+     "score": 68.8,
+     "scoreYear": "2026秋",
+     "scoreSource": "https://clg.qc.ca/wp-content/uploads/2026/10/Statistiques-dadmission-A26.pdf",
+     "contingent": true
+    },
+    {
+     "code": "500.A1"
+    },
+    {
+     "code": "200.C1",
+     "score": 73.8,
+     "scoreYear": "2026秋",
+     "scoreSource": "https://clg.qc.ca/wp-content/uploads/2026/10/Statistiques-dadmission-A26.pdf",
+     "contingent": true
+    },
+    {
+     "code": "700.B0",
+     "score": 71,
+     "scoreYear": "2026秋",
+     "scoreSource": "https://clg.qc.ca/wp-content/uploads/2026/10/Statistiques-dadmission-A26.pdf",
+     "contingent": true
+    }
+   ],
+   "openHouse": {}
+  },
+  {
+   "name": "Collège de Maisonneuve",
+   "lang": "fr",
+   "city": "Montréal (Hochelaga)",
+   "website": "https://www.cmaisonneuve.qc.ca",
+   "sram": true,
+   "programs": [
+    {
+     "code": "200.B1",
+     "score": 85,
+     "scoreYear": "Guide 2026-27",
+     "scoreSource": "https://www.cmaisonneuve.qc.ca/public/uploads/2026/09/COM-P-2606-01a_GuideCO-26-27_vfinale.pdf",
+     "contingent": true
+    },
+    {
+     "code": "300.M0"
+    },
+    {
+     "code": "500.A1"
+    },
+    {
+     "code": "200.C1",
+     "score": 84,
+     "scoreYear": "Guide 2026-27",
+     "scoreSource": "https://www.cmaisonneuve.qc.ca/public/uploads/2026/09/COM-P-2606-01a_GuideCO-26-27_vfinale.pdf",
+     "contingent": true
+    },
+    {
+     "code": "700.B0"
+    }
+   ],
+   "openHouse": {}
+  },
+  {
+   "name": "Cégep Marie-Victorin",
+   "lang": "fr",
+   "city": "Montréal (Rivière-des-Prairies)",
+   "website": "https://www.collegemv.qc.ca",
+   "sram": true,
+   "programs": [
+    {
+     "code": "200.B1"
+    },
+    {
+     "code": "300.M0"
+    },
+    {
+     "code": "500.A1"
+    }
+   ],
+   "openHouse": {
+    "date": "2026-11-14",
+    "url": "https://www.collegemv.qc.ca",
+    "source": "https://lecarrefour.cssp.gouv.qc.ca/files/2016/01/Calendrier-des-portes-ouvertes-2026-2027.pdf"
+   }
+  },
+  {
+   "name": "Collège Montmorency",
+   "lang": "fr",
+   "city": "Laval",
+   "website": "https://www.cmontmorency.qc.ca",
+   "sram": true,
+   "programs": [
+    {
+     "code": "200.B1"
+    },
+    {
+     "code": "300.M0"
+    },
+    {
+     "code": "500.A1"
+    }
+   ],
+   "openHouse": {}
+  },
+  {
+   "name": "Collège de Rosemont",
+   "lang": "fr",
+   "city": "Montréal (Rosemont)",
+   "website": "https://www.crosemont.qc.ca",
+   "sram": true,
+   "programs": [
+    {
+     "code": "200.B1"
+    },
+    {
+     "code": "300.M0"
+    },
+    {
+     "code": "500.A1"
+    }
+   ],
+   "openHouse": {}
+  },
+  {
+   "name": "Cégep de Saint-Hyacinthe",
+   "lang": "fr",
+   "city": "Saint-Hyacinthe",
+   "website": "https://www.cegepsth.qc.ca",
+   "sram": true,
+   "programs": [
+    {
+     "code": "200.B1"
+    },
+    {
+     "code": "300.M0"
+    },
+    {
+     "code": "500.A1"
+    }
+   ],
+   "openHouse": {
+    "date": "2026-10-24",
+    "url": "https://www.cegepsth.qc.ca",
+    "source": "https://lecarrefour.cssp.gouv.qc.ca/files/2016/01/Calendrier-des-portes-ouvertes-2026-2027.pdf"
+   }
+  },
+  {
+   "name": "Cégep Saint-Jean-sur-Richelieu",
+   "lang": "fr",
+   "city": "Saint-Jean-sur-Richelieu",
+   "website": "https://www.cstjean.qc.ca",
+   "sram": true,
+   "programs": [
+    {
+     "code": "200.B1"
+    },
+    {
+     "code": "300.M0"
+    },
+    {
+     "code": "500.A1"
+    }
+   ],
+   "openHouse": {
+    "date": "2026-11-19",
+    "url": "https://www.cstjean.qc.ca",
+    "source": "https://lecarrefour.cssp.gouv.qc.ca/files/2016/01/Calendrier-des-portes-ouvertes-2026-2027.pdf"
+   }
+  },
+  {
+   "name": "Cégep de Saint-Laurent",
+   "lang": "fr",
+   "city": "Montréal (Saint-Laurent)",
+   "website": "https://www.cegepsl.qc.ca",
+   "sram": true,
+   "programs": [
+    {
+     "code": "200.B1"
+    },
+    {
+     "code": "300.M0"
+    },
+    {
+     "code": "500.A1"
+    },
+    {
+     "code": "700.B0"
+    }
+   ],
+   "openHouse": {
+    "date": "2026-11-07",
+    "url": "https://www.cegepsl.qc.ca",
+    "source": "https://lecarrefour.cssp.gouv.qc.ca/files/2016/01/Calendrier-des-portes-ouvertes-2026-2027.pdf"
+   }
+  },
+  {
+   "name": "Cégep de Sorel-Tracy",
+   "lang": "fr",
+   "city": "Sorel-Tracy",
+   "website": "https://www.cegepst.qc.ca",
+   "sram": true,
+   "programs": [
+    {
+     "code": "200.B1"
+    },
+    {
+     "code": "300.M0"
+    },
+    {
+     "code": "500.A1"
+    }
+   ],
+   "openHouse": {
+    "date": "2027-01-27",
+    "url": "https://www.cegepst.qc.ca",
+    "source": "https://lecarrefour.cssp.gouv.qc.ca/files/2016/01/Calendrier-des-portes-ouvertes-2026-2027.pdf"
+   }
+  },
+  {
+   "name": "Collège de Valleyfield",
+   "lang": "fr",
+   "city": "Salaberry-de-Valleyfield",
+   "website": "https://www.colval.qc.ca",
+   "sram": true,
+   "programs": [
+    {
+     "code": "200.B1"
+    },
+    {
+     "code": "300.M0"
+    },
+    {
+     "code": "500.A1"
+    }
+   ],
+   "openHouse": {}
+  },
+  {
+   "name": "Vanier College",
+   "lang": "en",
+   "city": "Montréal (Saint-Laurent)",
+   "website": "https://www.vaniercollege.qc.ca",
+   "sram": true,
+   "programs": [
+    {
+     "code": "200.B1"
+    },
+    {
+     "code": "300.M0"
+    },
+    {
+     "code": "500.A1"
+    },
+    {
+     "code": "200.C1"
+    }
+   ],
+   "openHouse": {
+    "date": "2027-02-02",
+    "url": "https://www.vaniercollege.qc.ca",
+    "source": "https://lecarrefour.cssp.gouv.qc.ca/files/2016/01/Calendrier-des-portes-ouvertes-2026-2027.pdf"
+   }
+  },
+  {
+   "name": "Cégep du Vieux Montréal",
+   "lang": "fr",
+   "city": "Montréal (centre-ville)",
+   "website": "https://www.cvm.qc.ca",
+   "sram": true,
+   "programs": [
+    {
+     "code": "200.B1"
+    },
+    {
+     "code": "300.M0"
+    },
+    {
+     "code": "500.A1"
+    }
+   ],
+   "openHouse": {
+    "date": "2027-02-03",
+    "url": "https://www.cvm.qc.ca",
+    "source": "https://lecarrefour.cssp.gouv.qc.ca/files/2016/01/Calendrier-des-portes-ouvertes-2026-2027.pdf"
+   }
+  },
+  {
+   "name": "Champlain College Saint-Lambert",
+   "lang": "en",
+   "city": "Saint-Lambert",
+   "website": "https://www.champlainonline.com",
+   "sram": false,
+   "programs": [
+    {
+     "code": "200.B1"
+    },
+    {
+     "code": "300.M0"
+    },
+    {
+     "code": "500.A1"
+    }
+   ],
+   "openHouse": {},
+   "note": {
+    "zh": "不走 SRAM（SRASL/学校系统）",
+    "en": "Not in SRAM",
+    "fr": "Hors SRAM"
+   }
+  },
+  {
+   "name": "Marianopolis College",
+   "lang": "en",
+   "city": "Montréal (Westmount)",
+   "website": "https://marianopolis.edu",
+   "sram": false,
+   "note": {
+    "zh": "私立英语学院，官网直接申请（不走 SRAM），截止 3 月 1 日",
+    "en": "Private English college — apply directly (not SRAM), deadline Mar 1",
+    "fr": "Collège privé anglophone — demande directe (hors SRAM), limite 1er mars"
+   },
+   "programs": [
+    {
+     "code": "200.B1",
+     "scoreNote": {
+      "zh": "官方参考平均 83%（数学/科学平均 85%，Honours 90%）（往年录取者平均，非最后录取线）",
+      "en": "Official guideline average 83%（数学/科学平均 85%，Honours 90%） (previously admitted, not a cutoff)",
+      "fr": "Moyenne indicative officielle 83%（数学/科学平均 85%，Honours 90%） (admis précédents)"
+     },
+     "scoreSource": "https://marianopolis.edu/future-students/entrance-requirements/"
+    },
+    {
+     "code": "700.AS",
+     "scoreNote": {
+      "zh": "官方参考平均 85%（往年录取者平均，非最后录取线）",
+      "en": "Official guideline average 85% (previously admitted, not a cutoff)",
+      "fr": "Moyenne indicative officielle 85% (admis précédents)"
+     },
+     "scoreSource": "https://marianopolis.edu/future-students/entrance-requirements/"
+    },
+    {
+     "code": "700.B2",
+     "scoreNote": {
+      "zh": "官方参考平均 80%（往年录取者平均，非最后录取线）",
+      "en": "Official guideline average 80% (previously admitted, not a cutoff)",
+      "fr": "Moyenne indicative officielle 80% (admis précédents)"
+     },
+     "scoreSource": "https://marianopolis.edu/future-students/entrance-requirements/"
+    },
+    {
+     "code": "500.A1",
+     "scoreNote": {
+      "zh": "官方参考平均 75%（往年录取者平均，非最后录取线）",
+      "en": "Official guideline average 75% (previously admitted, not a cutoff)",
+      "fr": "Moyenne indicative officielle 75% (admis précédents)"
+     },
+     "scoreSource": "https://marianopolis.edu/future-students/entrance-requirements/"
+    },
+    {
+     "code": "300.M0",
+     "scoreNote": {
+      "zh": "官方参考平均 75%（往年录取者平均，非最后录取线）",
+      "en": "Official guideline average 75% (previously admitted, not a cutoff)",
+      "fr": "Moyenne indicative officielle 75% (admis précédents)"
+     },
+     "scoreSource": "https://marianopolis.edu/future-students/entrance-requirements/"
+    }
+   ],
+   "openHouse": {}
+  }
+ ]
+}
