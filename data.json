@@ -90,6 +90,19 @@
     "en": "No specific prerequisites",
     "fr": "Aucun préalable précis"
    }
+  },
+  {
+   "code": "700.A1",
+   "name": {
+    "zh": "科学、文学与艺术（SLA）",
+    "en": "Sciences, Literature & Arts (SLA)",
+    "fr": "Sciences, lettres et arts"
+   },
+   "prereq": {
+    "zh": "数学 TS/SN 5 + 化学 5 + 物理 5",
+    "en": "Math TS/SN sec.5 + Chemistry + Physics sec.5",
+    "fr": "Math TS/SN 5e + chimie + physique 5e"
+   }
   }
  ],
  "schools": [
@@ -757,6 +770,61 @@
     }
    ],
    "openHouse": {}
+  },
+  {
+   "name": "Collège Jean-de-Brébeuf",
+   "lang": "fr",
+   "city": "Montréal (Côte-des-Neiges)",
+   "website": "https://www.brebeuf.qc.ca/collegial/",
+   "sram": false,
+   "note": {
+    "zh": "私立名校，官网直接申请（不走 SRAM，可与 SRAM 并行），1 月 8 日开放、3 月 1 日前提交；另有 BI 国际文凭（自然科学/人文）与双 DEC 音乐",
+    "en": "Private college — apply directly (not SRAM, can apply in parallel), opens Jan 8, submit before Mar 1; also IB (Science/Humanities) and double DEC with Music",
+    "fr": "Collège privé — demande directe (hors SRAM, en parallèle possible), ouverture 8 janvier, avant le 1er mars; aussi BI et double DEC musique"
+   },
+   "programs": [
+    {
+     "code": "200.B1",
+     "scoreSource": "https://www.brebeuf.qc.ca/wp-content/uploads/2026/09/1511-BREBEUF-Collegial-2026-27-Depliant-SN.pdf",
+     "scoreNote": {
+      "zh": "官方期望平均 75%（总平均与科学科目）（profil attendu，非最后录取线）",
+      "en": "Official expected average 75% (profil attendu, not a cutoff)",
+      "fr": "Moyenne attendue officielle 75% (profil attendu, pas un seuil)"
+     }
+    },
+    {
+     "code": "300.M0",
+     "scoreSource": "https://www.brebeuf.qc.ca/wp-content/uploads/2026/09/1511-BREBEUF-Collegial-2026-27-Depliant-SH.pdf",
+     "scoreNote": {
+      "zh": "官方期望平均 70%（profil attendu，非最后录取线）",
+      "en": "Official expected average 70% (profil attendu, not a cutoff)",
+      "fr": "Moyenne attendue officielle 70% (profil attendu, pas un seuil)"
+     }
+    },
+    {
+     "code": "500.A1",
+     "scoreSource": "https://www.brebeuf.qc.ca/wp-content/uploads/2026/09/1511-BREBEUF-Collegial-2026-27-Depliant-ALC.pdf",
+     "scoreNote": {
+      "zh": "官方期望平均 70%（profil attendu，非最后录取线）",
+      "en": "Official expected average 70% (profil attendu, not a cutoff)",
+      "fr": "Moyenne attendue officielle 70% (profil attendu, pas un seuil)"
+     }
+    },
+    {
+     "code": "700.A1",
+     "scoreSource": "https://www.brebeuf.qc.ca/wp-content/uploads/2026/09/1511-BREBEUF-Collegial-2026-27-Depliant-SLA.pdf",
+     "scoreNote": {
+      "zh": "官方期望平均 75%（总平均与科学科目）（profil attendu，非最后录取线）",
+      "en": "Official expected average 75% (profil attendu, not a cutoff)",
+      "fr": "Moyenne attendue officielle 75% (profil attendu, pas un seuil)"
+     }
+    }
+   ],
+   "openHouse": {
+    "date": "2027-01-28",
+    "url": "https://www.brebeuf.qc.ca/journees-portes-ouvertes/",
+    "source": "https://www.brebeuf.qc.ca/journees-portes-ouvertes/"
+   }
   }
  ]
 }
