@@ -67,6 +67,23 @@
   .school.flash{outline:3px solid var(--accent);background:#eef6fd;transition:background .3s}
   .map-pop{font-size:14px;line-height:1.5}
   .map-pop a{color:var(--accent);font-weight:700;cursor:pointer}
+  .casper-card{border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+  .casper-theme{font-size:12px;color:var(--accent-dark);font-weight:700;letter-spacing:.04em}
+  .casper-scen{font-size:15.5px;line-height:1.65;margin:6px 0 10px}
+  .casper-q{font-weight:700;margin:12px 0 6px;font-size:15px}
+  .casper-card textarea{width:100%;min-height:84px;font-size:15px;line-height:1.55;padding:9px 10px;border:1px solid var(--line);border-radius:6px;font-family:inherit;resize:vertical}
+  .timer{font-size:30px;font-weight:800;color:var(--accent-dark);font-variant-numeric:tabular-nums}
+  .timer.low{color:#dc2626}
+  .timerrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+  .btn2{display:inline-block;background:#fff;color:var(--accent-dark);font-weight:700;border:1px solid var(--accent);border-radius:6px;padding:9px 15px;font-size:14.5px;cursor:pointer}
+  .progress{height:8px;background:#e8edf1;border-radius:99px;overflow:hidden;margin:8px 0 14px}
+  .progress div{height:100%;background:var(--accent);transition:width .3s}
+  .refpts{background:#f0f7f4;border:1px solid #bbf7d0;border-radius:6px;padding:10px 14px;margin-top:12px;font-size:14.5px;line-height:1.6}
+  .refpts ul{margin:6px 0;padding-left:20px}
+  .checklist label{display:block;padding:5px 0;font-size:15px;cursor:pointer}
+  .checklist input{width:18px;height:18px;vertical-align:-3px;margin-right:8px}
+  .ans-review{white-space:pre-wrap;background:#f8fafc;border:1px solid var(--line);border-radius:6px;padding:9px 12px;font-size:14.5px;line-height:1.6;margin:6px 0}
+  @media(max-width:560px){.tab{font-size:13px;padding:9px 2px}}
 </style>
 </head>
 <body>
@@ -84,6 +101,7 @@
     <div class="tab" id="tabSchools"></div>
     <div class="tab" id="tabTimeline"></div>
     <div class="tab" id="tabMatch"></div>
+    <div class="tab" id="tabCasper"></div>
   </div>
 </div></header>
 <div class="wrap"><main>
@@ -121,8 +139,20 @@
     <div class="pre" id="matchHint" style="margin-top:8px"></div>
     <div id="matchResult"></div>
   </section>
+  <section id="viewCasper" class="hidden">
+    <div class="pre" id="casperHint" style="margin-bottom:10px"></div>
+    <div class="filters" id="casperModes"></div>
+    <div class="controls" style="margin:0 0 12px">
+      <span class="pre" id="casperLangLabel"></span>
+      <span class="chip" id="casperLangEn">EN</span>
+      <span class="chip" id="casperLangFr">FR</span>
+      <span class="chip" id="casperZhToggle"></span>
+    </div>
+    <div id="casperBody"></div>
+    <div class="pre" id="casperDisclaimer" style="margin-top:14px"></div>
+  </section>
 </main>
-<footer>v2026.12.27-cegep7 · <span id="footNote"></span></footer></div>
+<footer>v2026.12.27-cegep8 · <span id="footNote"></span></footer></div>
 <script>
 var PROXY='https://cegep-proxy.daninmontreal.workers.dev/?u=';
 var SRAM_PAGE='https://www.sram.qc.ca/fr/tout-sur-la-demande-admission/echeancier-dates-importantes/dec-regulier';
@@ -139,6 +169,19 @@ var STR={
   avg:'中学平均分 %',matchBtn:'看看能进哪些',
   matchHint:'按各校公布的「最后录取平均分」粗略分档，仅供参考，不保证录取。无分数线的学校单列。',
   reach:'🔥 冲刺（分数线高于你 0–3 分）',fit:'✅ 匹配（分数线不高于你）',safe:'🛟 保底（分数线低于你 5 分以上）',unknown:'❔ 数据待补充',
+  casper:'🧪 模拟 Casper',casperHint:'Casper 是医学院等专业的情境判断测试：11 个场景，7 个打字回答（每场景 2 题共 3:30）+ 4 个视频回答（每题 60 秒）。这里用原创场景练习答题思路。',
+  casperPractice:'✏️ 单题练习',casperMock:'📝 模拟考（7 题）',casperSpeak:'🎤 口头练习（60 秒）',
+  casperLang:'题目语言',casperZh:'中文翻译',casperTheme:'主题',
+  casperStart:'▶ 开始计时',casperPause:'⏸ 暂停',casperResume:'▶ 继续',casperReset:'↺ 重置',
+  casperReveal:'看参考思路',casperRefTitle:'参考思路（评分员看重的要点，不是标准答案）',
+  casperCheckTitle:'自查清单',casperChecks:['共情：先承认对方的感受/处境','收集信息：先了解原因，不急于下结论','不评判：不对人贴标签，不指责人格','方案：提出具体、可行的下一步','跟进：说明后续如何确认/补救'],
+  casperRandom:'🎲 换一题',casperNext:'下一题 →',casperMockStart:'开始模拟考（随机 7 题，每题 3:30，自动下一题）',
+  casperMockIntro:'模拟正式考试的打字部分：7 个场景依次出现，每题 3:30，时间到自动进入下一题。全部答完后对照参考思路复盘。',
+  casperProgress:'第 {a} / {b} 题',casperDone:'模拟考完成 🎉',casperYourAns:'你的回答',casperNoAns:'（未作答）',
+  casperHistory:'练习记录',casperHistItem:'{d} · 完成 {a}/{b} 题',casperAgain:'再来一次',
+  casperSpeakHint:'模拟视频题：看题后大声说出回答，每题 60 秒（不录音）。',
+  casperSpeakStart:'▶ 开始 60 秒',casperQ:'问题',
+  casperDisclaimer:'⚠️ 非官方练习：题目为原创，正式考试形式与规则以 Acuity Insights 官网为准。',
   foot:'数据来源：各校官网 / SRAM，分数线标注年份与出处',
   evOpen:'SRAM 申请系统开放',evOpenD:'在 admission.sram.qc.ca 创建账号、填资料。每轮只能选一所学校一个专业。',
   evR1:'第 1 轮截止 23:59 ⚠️',evR1D:'热门（限额）专业基本在第 1 轮招满，务必赶上这一轮。提交：admission.sram.qc.ca',
@@ -160,6 +203,19 @@ var STR={
   avg:'Secondary average %',matchBtn:'See my options',
   matchHint:'Rough grouping by published last-admitted averages. Reference only, no guarantee. Schools without data listed separately.',
   reach:'🔥 Reach (cutoff 0–3 pts above you)',fit:'✅ Match (cutoff at or below you)',safe:'🛟 Safety (cutoff 5+ pts below you)',unknown:'❔ Data to come',
+  casper:'🧪 Casper practice',casperHint:'Casper is the situational-judgment test used by medical and other health programs: 11 scenarios — 7 typed (2 questions in 3:30 each) and 4 video (60 seconds per question). Practise your approach here with original scenarios.',
+  casperPractice:'✏️ Single practice',casperMock:'📝 Mock test (7)',casperSpeak:'🎤 Speak aloud (60s)',
+  casperLang:'Scenario language',casperZh:'中文 translation',casperTheme:'Theme',
+  casperStart:'▶ Start timer',casperPause:'⏸ Pause',casperResume:'▶ Resume',casperReset:'↺ Reset',
+  casperReveal:'Show reference points',casperRefTitle:'Reference approach (what raters look for — not a model answer)',
+  casperCheckTitle:'Self-check',casperChecks:['Empathy: acknowledge feelings/situation first','Gather information before concluding','Non-judgmental: no labels, no blame of character','Options: a concrete, doable next step','Follow-up: how you will check back / make it right'],
+  casperRandom:'🎲 Another scenario',casperNext:'Next →',casperMockStart:'Start mock test (7 random scenarios, 3:30 each, auto-advance)',
+  casperMockIntro:'Simulates the typed section: 7 scenarios in sequence, 3:30 each, auto-advance when time is up. Review your answers against the reference points at the end.',
+  casperProgress:'Scenario {a} of {b}',casperDone:'Mock test complete 🎉',casperYourAns:'Your answer',casperNoAns:'(no answer)',
+  casperHistory:'Practice history',casperHistItem:'{d} · completed {a}/{b}',casperAgain:'Try again',
+  casperSpeakHint:'Simulates video questions: read the prompt, then speak your answer aloud in 60 seconds (no recording).',
+  casperSpeakStart:'▶ Start 60 seconds',casperQ:'Question',
+  casperDisclaimer:'⚠️ Unofficial practice: scenarios are original; see Acuity Insights for the real test format and rules.',
   foot:'Sources: college websites / SRAM; cutoffs show year and source',
   evOpen:'SRAM application system opens',evOpenD:'Create your account at admission.sram.qc.ca. One program at one college per round.',
   evR1:'Round 1 deadline 11:59 p.m. ⚠️',evR1D:'Limited-enrolment programs fill in round 1 — do not miss it. Submit at admission.sram.qc.ca',
@@ -181,6 +237,19 @@ var STR={
   avg:'Moyenne au secondaire %',matchBtn:'Voir mes options',
   matchHint:'Classement approximatif selon les moyennes des derniers admis publiées. À titre indicatif seulement.',
   reach:'🔥 Ambitieux (seuil 0–3 pts au-dessus)',fit:'✅ Correspondance (seuil ≤ votre moyenne)',safe:'🛟 Sécurité (seuil 5 pts et + en dessous)',unknown:'❔ Données à venir',
+  casper:'🧪 Pratique Casper',casperHint:'Casper est le test de jugement situationnel utilisé en médecine et dans d’autres programmes de santé : 11 scénarios — 7 écrits (2 questions en 3:30 chacun) et 4 vidéo (60 secondes par question). Exercez votre approche ici avec des scénarios originaux.',
+  casperPractice:'✏️ Pratique individuelle',casperMock:'📝 Examen blanc (7)',casperSpeak:'🎤 À voix haute (60 s)',
+  casperLang:'Langue des scénarios',casperZh:'Traduction 中文',casperTheme:'Thème',
+  casperStart:'▶ Démarrer',casperPause:'⏸ Pause',casperResume:'▶ Continuer',casperReset:'↺ Réinitialiser',
+  casperReveal:'Voir les points de référence',casperRefTitle:'Approche de référence (ce que les évaluateurs recherchent — pas une réponse modèle)',
+  casperCheckTitle:'Auto-vérification',casperChecks:['Empathie : reconnaître d’abord les sentiments/la situation','Recueillir l’information avant de conclure','Sans jugement : pas d’étiquettes, pas de blâme du caractère','Options : une prochaine étape concrète et faisable','Suivi : comment vous vérifierez / réparerez'],
+  casperRandom:'🎲 Autre scénario',casperNext:'Suivant →',casperMockStart:'Commencer l’examen blanc (7 scénarios au hasard, 3:30 chacun, avance automatique)',
+  casperMockIntro:'Simule la partie écrite : 7 scénarios en séquence, 3:30 chacun, avance automatique à la fin du temps. Comparez vos réponses aux points de référence à la fin.',
+  casperProgress:'Scénario {a} sur {b}',casperDone:'Examen blanc terminé 🎉',casperYourAns:'Votre réponse',casperNoAns:'(sans réponse)',
+  casperHistory:'Historique de pratique',casperHistItem:'{d} · {a}/{b} complétés',casperAgain:'Recommencer',
+  casperSpeakHint:'Simule les questions vidéo : lisez la question, puis répondez à voix haute en 60 secondes (sans enregistrement).',
+  casperSpeakStart:'▶ Démarrer 60 secondes',casperQ:'Question',
+  casperDisclaimer:'⚠️ Pratique non officielle : scénarios originaux; voir Acuity Insights pour le format et les règles du vrai test.',
   foot:'Sources : sites des cégeps / SRAM; moyennes avec année et source',
   evOpen:'Ouverture du système SRAM',evOpenD:'Créez votre compte sur admission.sram.qc.ca. Un seul programme dans un seul cégep par tour.',
   evR1:'Date limite 1er tour 23 h 59 ⚠️',evR1D:'Les programmes contingentés se remplissent au 1er tour. Soumettez sur admission.sram.qc.ca',
@@ -243,15 +312,30 @@ function loadLeaflet(cb){
   sc.onerror=function(){$('mapHint').textContent='Leaflet load failed';};
   document.head.appendChild(sc);
 }
+var mapBounds=[];
+function refitMap(){
+  if(!leafletMap)return;
+  leafletMap.invalidateSize();
+  if(mapBounds.length)leafletMap.fitBounds(mapBounds,{padding:[30,30]});
+}
 function initMap(){
+  var wrap=$('schoolMapWrap');
+  if(!wrap||wrap.className==='hidden'||$('viewSchools').className==='hidden')return; /* hidden container = size 0, would poison Leaflet */
   loadLeaflet(function(){
+    if($('schoolMapWrap').className==='hidden'||$('viewSchools').className==='hidden')return;
     if(!leafletMap){
-      leafletMap=L.map('schoolMap');
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(leafletMap);
+      leafletMap=L.map('schoolMap').setView([45.55,-73.65],10);
+      var tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'});
+      tiles.on('tileerror',function(){
+        if(tiles._fallback)return;tiles._fallback=true;
+        leafletMap.removeLayer(tiles);
+        L.tileLayer('https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(leafletMap);
+      });
+      tiles.addTo(leafletMap);
     }
     mapMarkers.forEach(function(m){leafletMap.removeLayer(m);});
     mapMarkers=[];
-    var bounds=[];
+    var bounds=[];mapBounds=bounds;
     DATA.schools.forEach(function(s){
       if(s.lat==null||s.lng==null)return;
       if(langFilter!=='all'&&s.lang!==langFilter)return;
@@ -271,10 +355,9 @@ function initMap(){
       mapMarkers.push(m);
       bounds.push([s.lat,s.lng]);
     });
-    setTimeout(function(){
-      leafletMap.invalidateSize();
-      if(bounds.length)leafletMap.fitBounds(bounds,{padding:[30,30]});
-    },60);
+    requestAnimationFrame(function(){requestAnimationFrame(refitMap);});
+    setTimeout(refitMap,250);
+    setTimeout(refitMap,800);
   });
 }
 function gotoSchool(name){
@@ -418,7 +501,7 @@ function applyLang(){
   $('title').textContent=T().title;$('subtitle').textContent=T().subtitle;
   $('yearLabel').textContent=T().year;
   $('tabNews').textContent=T().news;$('newsHint').textContent=T().newsHint;renderNews();if(typeof translateItems==='function')translateItems();
-  $('tabSchools').textContent=T().schools;$('tabTimeline').textContent=T().timeline;$('tabMatch').textContent=T().match;
+  $('tabSchools').textContent=T().schools;$('tabTimeline').textContent=T().timeline;$('tabMatch').textContent=T().match;$('tabCasper').textContent=T().casper;
   $('langZh').className=LANG==='zh'?'on':'';$('langEn').className=LANG==='en'?'on':'';$('langFr').className=LANG==='fr'?'on':'';
   $('searchBox').placeholder=T().search;$('viewListBtn').textContent=T().listView;$('viewMapBtn').textContent=T().mapView;$('mapHint').textContent=T().mapHint;if(schoolView==='map')initMap();
   $('tlTitle').textContent=T().tlTitle+' · '+YEAR;$('ohTitle').textContent=T().ohTitle;
@@ -438,11 +521,11 @@ function applyLang(){
   $('matchProgSel').innerHTML=DATA.programs.map(function(p){
     return '<option value="'+p.code+'">'+esc(progName(p))+' '+p.code+'</option>';}).join('');
   $('matchProgSel').value=curM;
-  renderSchools();renderTimeline();renderMatch();
+  renderSchools();renderTimeline();renderMatch();renderCasperChrome();
 }
 function setLang(l){LANG=l;localStorage.setItem('cegepLang',l);if(l!=='fr')localStorage.setItem('mtlToolsLang',l);applyLang();}
 function showTab(name){
-  ['News','Schools','Timeline','Match'].forEach(function(n){
+  ['News','Schools','Timeline','Match','Casper'].forEach(function(n){
     $('view'+n).className=n===name?'':'hidden';
     $('tab'+n).className='tab'+(n===name?' on':'');
   });
@@ -451,6 +534,7 @@ $('tabNews').onclick=function(){showTab('News');loadNews();};
 $('tabSchools').onclick=function(){showTab('Schools');};
 $('tabTimeline').onclick=function(){showTab('Timeline');};
 $('tabMatch').onclick=function(){showTab('Match');};
+$('tabCasper').onclick=function(){showTab('Casper');loadCasper();};
 $('langZh').onclick=function(){setLang('zh');};
 $('langEn').onclick=function(){setLang('en');};
 $('langFr').onclick=function(){setLang('fr');};
@@ -465,8 +549,8 @@ $('matchProgSel').onchange=renderMatch;
 
 /* ---------- News tab: live official announcements via proxy ---------- */
 var NEWS_SOURCES=[
- {id:'sram',name:'SRAM — Montréal admission',url:'https://www.sram.qc.ca/fr',pattern:/sram\.qc\.ca\/fr\//,datedOnly:true},
- {id:'sracq',name:'SRACQ — Québec admission',url:'https://www.sracq.qc.ca/',pattern:/sracq\.qc\.ca/,datedOnly:true},
+ {id:'sram',name:'SRAM — Montréal admission',url:'https://www.sram.qc.ca/fr',linkOnly:true},
+ {id:'sracq',name:'SRACQ — Québec admission',url:'https://www.sracq.qc.ca/',linkOnly:true},
  {id:'fede',name:'Fédération des cégeps',url:'https://fedecegeps.ca/publications/',pattern:/fedecegeps\.ca\/(communiques|publications)\//},
  {id:'mes',name:'Gouvernement du Québec — Nouvelles',url:'https://www.quebec.ca/nouvelles',pattern:/quebec\.ca\/nouvelles\/actualites\/details\//,
   keywords:/cégep|collégial|enseignement supérieur|étudiant|scolarité|universit|éducation/i}
@@ -529,7 +613,8 @@ function renderNews(){
   el.innerHTML=NEWS_SOURCES.map(function(src){
     var st=newsState[src.id];
     var body;
-    if(!st||st.status==='loading')body='<div class="pre" style="padding:8px 0">'+T().newsLoading+'</div>';
+    if(src.linkOnly)body='';
+    else if(!st||st.status==='loading')body='<div class="pre" style="padding:8px 0">'+T().newsLoading+'</div>';
     else if(st.status==='fail'||!st.items.length)body='<div class="pre" style="padding:8px 0">'+T().newsFail+'</div>';
     else body=st.items.map(function(it){
       var tr=(LANG!=='fr'&&it.tr&&it.tr[LANG])?it.tr[LANG]:'';
@@ -581,6 +666,7 @@ var newsLoaded=false;
 function loadNews(){
   if(newsLoaded)return;newsLoaded=true;
   NEWS_SOURCES.forEach(function(src){
+    if(src.linkOnly)return;
     var cacheKey='cegepNews2_'+src.id;
     try{
       var c=JSON.parse(sessionStorage.getItem(cacheKey)||'null');
@@ -617,6 +703,217 @@ function fetchLiveDates(){
     liveDates=null;liveOk=true;renderTimeline();
   }).catch(function(){liveOk=false;renderTimeline();});
 }
+
+/* ---------- Casper simulator ---------- */
+var CASPER=null, casperMode='practice', casperLang='en', casperZh=false;
+var casperIdx=0, casperRevealed=false;
+var mockQueue=[], mockPos=0, mockAnswers=[], mockActive=false;
+var speakQ=0;
+var cTimer={left:210,total:210,handle:null,running:false,onDone:null};
+function fmtTime(sec){sec=Math.max(0,sec);return Math.floor(sec/60)+':'+('0'+(sec%60)).slice(-2);}
+function timerStop(){if(cTimer.handle)clearInterval(cTimer.handle);cTimer.handle=null;cTimer.running=false;}
+function timerSet(sec,onDone){timerStop();cTimer.left=sec;cTimer.total=sec;cTimer.onDone=onDone||null;timerPaint();}
+function timerPaint(){
+  var el=$('casperTimer');if(!el)return;
+  el.textContent=fmtTime(cTimer.left);
+  el.className='timer'+(cTimer.left<=30?' low':'');
+  var b=$('casperTimerBtn');if(b)b.textContent=cTimer.running?T().casperPause:(cTimer.left<cTimer.total?T().casperResume:T().casperStart);
+}
+function timerToggle(){
+  if(cTimer.running){timerStop();timerPaint();return;}
+  if(cTimer.left<=0)cTimer.left=cTimer.total;
+  cTimer.running=true;
+  cTimer.handle=setInterval(function(){
+    cTimer.left--;
+    if(cTimer.left<=0){cTimer.left=0;timerStop();timerPaint();if(cTimer.onDone)cTimer.onDone();return;}
+    timerPaint();
+  },1000);
+  timerPaint();
+}
+function loadCasper(){
+  if(CASPER){renderCasper();return;}
+  fetch('casper.json').then(function(r){return r.json();}).then(function(d){
+    CASPER=d.scenarios;
+    casperIdx=Math.floor(Math.random()*CASPER.length);
+    renderCasper();
+  }).catch(function(){$('casperBody').innerHTML='<div class="pre">casper.json load failed</div>';});
+}
+function scenText(sc){
+  var h='<div class="casper-theme">'+T().casperTheme+'：'+esc(sc.theme[LANG]||sc.theme.en)+'</div>'
+    +'<div class="casper-scen">'+esc(sc.scenario[casperLang])+'</div>';
+  if(casperZh&&casperLang!=='zh')h+='<div class="casper-scen" style="color:var(--muted);font-size:14.5px">'+esc(sc.scenario.zh)+'</div>';
+  return h;
+}
+function qText(sc,i){
+  var h=esc(sc.questions[casperLang][i]);
+  if(casperZh&&casperLang!=='zh')h+='<div class="pre" style="font-weight:400">'+esc(sc.questions.zh[i])+'</div>';
+  return h;
+}
+function refHtml(sc){
+  var pts=sc.points[LANG]||sc.points.en;
+  return '<div class="refpts"><b>'+T().casperRefTitle+'</b><ul>'
+    +pts.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ul></div>';
+}
+function checklistHtml(){
+  return '<h2>'+T().casperCheckTitle+'</h2><div class="checklist">'
+    +T().casperChecks.map(function(c){return '<label><input type="checkbox">'+esc(c)+'</label>';}).join('')+'</div>';
+}
+function timerRowHtml(){
+  return '<div class="timerrow"><span class="timer" id="casperTimer">'+fmtTime(cTimer.left)+'</span>'
+    +'<button class="btn2" id="casperTimerBtn"></button>'
+    +'<button class="btn2" id="casperTimerReset">'+T().casperReset+'</button></div>';
+}
+function bindTimer(){
+  var b=$('casperTimerBtn');if(b)b.onclick=timerToggle;
+  var r=$('casperTimerReset');if(r)r.onclick=function(){timerStop();cTimer.left=cTimer.total;timerPaint();};
+  timerPaint();
+}
+function renderCasperChrome(){
+  if(!$('casperHint'))return;
+  $('casperHint').textContent=T().casperHint;
+  $('casperDisclaimer').textContent=T().casperDisclaimer;
+  $('casperLangLabel').textContent=T().casperLang;
+  $('casperZhToggle').textContent='🇨🇳 '+T().casperZh;
+  $('casperLangEn').className='chip'+(casperLang==='en'?' on':'');
+  $('casperLangFr').className='chip'+(casperLang==='fr'?' on':'');
+  $('casperZhToggle').className='chip'+(casperZh?' on':'');
+  $('casperModes').innerHTML=[['practice',T().casperPractice],['mock',T().casperMock],['speak',T().casperSpeak]].map(function(m){
+    return '<span class="chip'+(casperMode===m[0]?' on':'')+'" data-cmode="'+m[0]+'">'+m[1]+'</span>';
+  }).join('');
+  Array.prototype.forEach.call($('casperModes').children,function(ch){
+    ch.onclick=function(){casperMode=ch.getAttribute('data-cmode');timerStop();mockActive=false;renderCasperChrome();renderCasper();};
+  });
+  $('casperLangEn').onclick=function(){casperLang='en';renderCasperChrome();renderCasper();};
+  $('casperLangFr').onclick=function(){casperLang='fr';renderCasperChrome();renderCasper();};
+  $('casperZhToggle').onclick=function(){casperZh=!casperZh;renderCasperChrome();renderCasper();};
+  if(CASPER&&!mockActive)renderCasper();
+}
+function renderCasper(){
+  if(!CASPER)return;
+  if(casperMode==='practice')renderPractice();
+  else if(casperMode==='mock')renderMock();
+  else renderSpeak();
+}
+var practiceAnsIdx=-1,practiceAns=['',''];
+function renderPractice(){
+  var sc=CASPER[casperIdx];
+  var old0=$('casperAns0'),old1=$('casperAns1');
+  if(old0&&practiceAnsIdx===casperIdx)practiceAns=[old0.value,old1?old1.value:''];
+  else if(practiceAnsIdx!==casperIdx)practiceAns=['',''];
+  practiceAnsIdx=casperIdx;
+  timerSet(210,null);
+  $('casperBody').innerHTML='<div class="casper-card">'+scenText(sc)
+    +timerRowHtml()
+    +'<div class="casper-q">1. '+qText(sc,0)+'</div><textarea id="casperAns0"></textarea>'
+    +'<div class="casper-q">2. '+qText(sc,1)+'</div><textarea id="casperAns1"></textarea>'
+    +'<div class="timerrow"><button class="btn" id="casperRevealBtn" style="margin:0">'+T().casperReveal+'</button>'
+    +'<button class="btn2" id="casperRandomBtn">'+T().casperRandom+'</button></div>'
+    +'<div id="casperRef">'+(casperRevealed?refHtml(sc)+checklistHtml():'')+'</div></div>';
+  $('casperAns0').value=practiceAns[0];$('casperAns1').value=practiceAns[1];
+  bindTimer();
+  $('casperRevealBtn').onclick=function(){
+    casperRevealed=true;timerStop();timerPaint();
+    $('casperRef').innerHTML=refHtml(sc)+checklistHtml();
+  };
+  $('casperRandomBtn').onclick=function(){
+    var n;do{n=Math.floor(Math.random()*CASPER.length);}while(n===casperIdx);
+    casperIdx=n;casperRevealed=false;renderPractice();
+  };
+}
+function mockHistoryHtml(){
+  var hist=[];try{hist=JSON.parse(localStorage.getItem('cegepCasperHistory')||'[]');}catch(e){}
+  if(!hist.length)return '';
+  return '<h2>'+T().casperHistory+'</h2>'+hist.slice(-8).reverse().map(function(h){
+    return '<div class="evt"><span class="date">'+esc(h.date)+'</span><span>'
+      +T().casperHistItem.replace('{d}','').replace('{a}',h.completed).replace('{b}',h.total).replace(/^ · /,'')+'</span></div>';
+  }).join('');
+}
+function renderMock(){
+  if(!mockActive){
+    timerStop();
+    $('casperBody').innerHTML='<div class="casper-card"><div class="casper-scen">'+T().casperMockIntro+'</div>'
+      +'<button class="btn" id="mockStartBtn">'+T().casperMockStart+'</button></div>'+mockHistoryHtml();
+    $('mockStartBtn').onclick=startMock;
+    return;
+  }
+  if(mockPos>=mockQueue.length){renderMockReview();return;}
+  var sc=mockQueue[mockPos];
+  $('casperBody').innerHTML='<div class="pre">'+T().casperProgress.replace('{a}',mockPos+1).replace('{b}',mockQueue.length)+'</div>'
+    +'<div class="progress"><div style="width:'+(mockPos/mockQueue.length*100)+'%"></div></div>'
+    +'<div class="casper-card">'+scenText(sc)+timerRowHtml()
+    +'<div class="casper-q">1. '+qText(sc,0)+'</div><textarea id="casperAns0"></textarea>'
+    +'<div class="casper-q">2. '+qText(sc,1)+'</div><textarea id="casperAns1"></textarea>'
+    +'<div class="timerrow"><button class="btn" id="mockNextBtn" style="margin:0">'+T().casperNext+'</button></div></div>';
+  bindTimer();
+  $('mockNextBtn').onclick=mockAdvance;
+  timerSet(210,mockAdvance);
+  timerToggle(); /* auto-start, like the real test */
+  var ta=$('casperAns0');if(ta)ta.focus();
+}
+function startMock(){
+  var pool=CASPER.slice();
+  for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t;}
+  mockQueue=pool.slice(0,7);mockPos=0;mockAnswers=[];mockActive=true;
+  renderMock();
+}
+function mockAdvance(){
+  if(!mockActive||mockPos>=mockQueue.length)return;
+  var a0=$('casperAns0'),a1=$('casperAns1');
+  mockAnswers.push({sc:mockQueue[mockPos],a:[a0?a0.value:'',a1?a1.value:'']});
+  mockPos++;
+  if(mockPos>=mockQueue.length){
+    timerStop();
+    var done=mockAnswers.filter(function(x){return (x.a[0]+x.a[1]).trim().length>0;}).length;
+    try{
+      var hist=JSON.parse(localStorage.getItem('cegepCasperHistory')||'[]');
+      hist.push({date:new Date().toISOString().slice(0,10),completed:done,total:mockQueue.length});
+      localStorage.setItem('cegepCasperHistory',JSON.stringify(hist.slice(-50)));
+    }catch(e){}
+    renderMockReview();
+  }else renderMock();
+}
+function renderMockReview(){
+  timerStop();
+  var html='<h2>'+T().casperDone+'</h2><div class="progress"><div style="width:100%"></div></div>';
+  mockAnswers.forEach(function(x,i){
+    html+='<div class="casper-card"><div class="pre">'+T().casperProgress.replace('{a}',i+1).replace('{b}',mockAnswers.length)+'</div>'
+      +scenText(x.sc)
+      +'<div class="casper-q">1. '+qText(x.sc,0)+'</div><div class="pre">'+T().casperYourAns+'</div>'
+      +'<div class="ans-review">'+esc(x.a[0].trim()||T().casperNoAns)+'</div>'
+      +'<div class="casper-q">2. '+qText(x.sc,1)+'</div><div class="pre">'+T().casperYourAns+'</div>'
+      +'<div class="ans-review">'+esc(x.a[1].trim()||T().casperNoAns)+'</div>'
+      +refHtml(x.sc)+'</div>';
+  });
+  html+=checklistHtml()
+    +'<button class="btn" id="mockAgainBtn">'+T().casperAgain+'</button>'+mockHistoryHtml();
+  $('casperBody').innerHTML=html;
+  $('mockAgainBtn').onclick=function(){mockActive=false;renderMock();};
+  window.scrollTo(0,0);
+}
+function renderSpeak(){
+  var sc=CASPER[casperIdx];
+  timerSet(60,null);
+  $('casperBody').innerHTML='<div class="pre" style="margin-bottom:10px">'+T().casperSpeakHint+'</div>'
+    +'<div class="casper-card">'+scenText(sc)
+    +'<div class="casper-q">'+T().casperQ+' '+(speakQ+1)+' / 2：'+qText(sc,speakQ)+'</div>'
+    +'<div class="timerrow"><span class="timer" id="casperTimer">'+fmtTime(60)+'</span>'
+    +'<button class="btn2" id="casperTimerBtn"></button>'
+    +'<button class="btn2" id="casperTimerReset">'+T().casperReset+'</button></div>'
+    +'<div class="timerrow"><button class="btn2" id="speakNextBtn">'+T().casperNext+'</button>'
+    +'<button class="btn2" id="casperRandomBtn">'+T().casperRandom+'</button>'
+    +'<button class="btn2" id="casperRevealBtn">'+T().casperReveal+'</button></div>'
+    +'<div id="casperRef">'+(casperRevealed?refHtml(sc)+checklistHtml():'')+'</div></div>';
+  bindTimer();
+  $('speakNextBtn').onclick=function(){speakQ=speakQ===0?1:0;renderSpeak();};
+  $('casperRandomBtn').onclick=function(){
+    var n;do{n=Math.floor(Math.random()*CASPER.length);}while(n===casperIdx);
+    casperIdx=n;speakQ=0;casperRevealed=false;renderSpeak();
+  };
+  $('casperRevealBtn').onclick=function(){
+    casperRevealed=true;$('casperRef').innerHTML=refHtml(sc)+checklistHtml();
+  };
+}
+
 fetch('data.json').then(function(r){return r.json();}).then(function(d){
   DATA=d;
   var sel=$('yearSel'),start=nextEntryYear();
@@ -627,6 +924,7 @@ fetch('data.json').then(function(r){return r.json();}).then(function(d){
   sel.onchange=function(){YEAR=+sel.value;applyLang();};
   applyLang();fetchLiveDates();loadNews();
   if(location.hash==='#map'){showTab('Schools');setSchoolView('map');}
+  if(location.hash==='#casper'){showTab('Casper');loadCasper();}
 });
 </script>
 </body>
