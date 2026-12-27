@@ -159,7 +159,10 @@
     "date": "2027-01-28",
     "url": "https://www.collegeahuntsic.qc.ca",
     "source": "https://lecarrefour.cssp.gouv.qc.ca/files/2016/01/Calendrier-des-portes-ouvertes-2026-2027.pdf"
-   }
+   },
+   "lat": 45.552227,
+   "lng": -73.642101,
+   "address": "9155, Rue Saint-Hubert, Montréal"
   },
   {
    "name": "Cégep André-Laurendeau",
@@ -182,7 +185,10 @@
     "date": "2027-02-01",
     "url": "https://claurendeau.qc.ca",
     "source": "https://lecarrefour.cssp.gouv.qc.ca/files/2016/01/Calendrier-des-portes-ouvertes-2026-2027.pdf"
-   }
+   },
+   "lat": 45.436203,
+   "lng": -73.60544,
+   "address": "1111, Rue Lapierre, Montréal"
   },
   {
    "name": "Collège de Bois-de-Boulogne",
@@ -208,7 +214,10 @@
     "date": "2026-11-30",
     "url": "https://www.bdeb.qc.ca",
     "source": "https://lecarrefour.cssp.gouv.qc.ca/files/2016/01/Calendrier-des-portes-ouvertes-2026-2027.pdf"
-   }
+   },
+   "lat": 45.538351,
+   "lng": -73.675977,
+   "address": "10555, Avenue de Bois-de-Boulogne, Montréal"
   },
   {
    "name": "Dawson College",
@@ -235,7 +244,10 @@
     "zh": "不走 SRAM，学校官网直接申请",
     "en": "Not in SRAM — apply on Dawson's site",
     "fr": "Hors SRAM — demande sur le site de Dawson"
-   }
+   },
+   "lat": 45.489394,
+   "lng": -73.588278,
+   "address": "3040, rue Sherbrooke Ouest, Montréal"
   },
   {
    "name": "Cégep Édouard-Montpetit",
@@ -261,7 +273,10 @@
     "date": "2027-02-04",
     "url": "https://www.cegepmontpetit.ca",
     "source": "https://lecarrefour.cssp.gouv.qc.ca/files/2016/01/Calendrier-des-portes-ouvertes-2026-2027.pdf"
-   }
+   },
+   "lat": 45.53664,
+   "lng": -73.493335,
+   "address": "945, chemin de Chambly, Longueuil"
   },
   {
    "name": "École nationale d'aérotechnique (ÉNA)",
@@ -275,7 +290,10 @@
     "zh": "航空技术类专业为主",
     "en": "Aviation technical programs",
     "fr": "Programmes techniques en aéronautique"
-   }
+   },
+   "lat": 45.522713,
+   "lng": -73.420532,
+   "address": "5555, Rue de l'ENA, Longueuil"
   },
   {
    "name": "Cégep Gérald-Godin",
@@ -313,7 +331,10 @@
      "contingent": true
     }
    ],
-   "openHouse": {}
+   "openHouse": {},
+   "lat": 45.483564,
+   "lng": -73.869122,
+   "address": "15615, Boulevard Gouin Ouest, Montréal"
   },
   {
    "name": "John Abbott College",
@@ -335,7 +356,10 @@
      "code": "200.C1"
     }
    ],
-   "openHouse": {}
+   "openHouse": {},
+   "lat": 45.406571,
+   "lng": -73.941874,
+   "address": "21275, Rue Lakeshore, Sainte-Anne-de-Bellevue"
   },
   {
    "name": "Cégep régional de Lanaudière à Joliette",
@@ -354,7 +378,10 @@
      "code": "500.A1"
     }
    ],
-   "openHouse": {}
+   "openHouse": {},
+   "lat": 46.026426,
+   "lng": -73.436472,
+   "address": "20, rue Saint-Charles-Borromée Sud, Joliette"
   },
   {
    "name": "Cégep régional de Lanaudière à L'Assomption",
@@ -373,7 +400,10 @@
      "code": "500.A1"
     }
    ],
-   "openHouse": {}
+   "openHouse": {},
+   "lat": 45.828738,
+   "lng": -73.420873,
+   "address": "180, rue Dorval, L'Assomption"
   },
   {
    "name": "Cégep régional de Lanaudière à Terrebonne",
@@ -392,7 +422,10 @@
      "code": "500.A1"
     }
    ],
-   "openHouse": {}
+   "openHouse": {},
+   "lat": 45.72217,
+   "lng": -73.704842,
+   "address": "2505, boulevard des Entreprises, Terrebonne"
   },
   {
    "name": "Collège Lionel-Groulx",
@@ -433,7 +466,10 @@
      "contingent": true
     }
    ],
-   "openHouse": {}
+   "openHouse": {},
+   "lat": 45.642781,
+   "lng": -73.842565,
+   "address": "100, Rue Duquet, Sainte-Thérèse"
   },
   {
    "name": "Collège de Maisonneuve",
@@ -466,7 +502,10 @@
      "code": "700.B0"
     }
    ],
-   "openHouse": {}
+   "openHouse": {},
+   "lat": 45.550119,
+   "lng": -73.553432,
+   "address": "3800, Rue Sherbrooke Est, Montréal"
   },
   {
    "name": "Cégep Marie-Victorin",
@@ -489,7 +528,10 @@
     "date": "2026-11-14",
     "url": "https://www.collegemv.qc.ca",
     "source": "https://lecarrefour.cssp.gouv.qc.ca/files/2016/01/Calendrier-des-portes-ouvertes-2026-2027.pdf"
-   }
+   },
+   "lat": 45.618633,
+   "lng": -73.606287,
+   "address": "7000, Rue Marie-Victorin, Montréal"
   },
   {
    "name": "Collège Montmorency",
@@ -508,7 +550,10 @@
      "code": "500.A1"
     }
    ],
-   "openHouse": {}
+   "openHouse": {},
+   "lat": 45.559957,
+   "lng": -73.719121,
+   "address": "475, Boulevard de l'Avenir, Laval"
   },
   {
    "name": "Collège de Rosemont",
@@ -527,7 +572,10 @@
      "code": "500.A1"
     }
    ],
-   "openHouse": {}
+   "openHouse": {},
+   "lat": 45.557129,
+   "lng": -73.582086,
+   "address": "15e Avenue, Montréal"
   },
   {
    "name": "Cégep de Saint-Hyacinthe",
@@ -550,7 +598,10 @@
     "date": "2026-10-24",
     "url": "https://www.cegepsth.qc.ca",
     "source": "https://lecarrefour.cssp.gouv.qc.ca/files/2016/01/Calendrier-des-portes-ouvertes-2026-2027.pdf"
-   }
+   },
+   "lat": 45.618525,
+   "lng": -72.976411,
+   "address": "3000, Avenue Boullé, Saint-Hyacinthe"
   },
   {
    "name": "Cégep Saint-Jean-sur-Richelieu",
@@ -573,7 +624,10 @@
     "date": "2026-11-19",
     "url": "https://www.cstjean.qc.ca",
     "source": "https://lecarrefour.cssp.gouv.qc.ca/files/2016/01/Calendrier-des-portes-ouvertes-2026-2027.pdf"
-   }
+   },
+   "lat": 45.297455,
+   "lng": -73.269852,
+   "address": "30, Boulevard du Séminaire Nord, Saint-Jean-sur-Richelieu"
   },
   {
    "name": "Cégep de Saint-Laurent",
@@ -599,7 +653,10 @@
     "date": "2026-11-07",
     "url": "https://www.cegepsl.qc.ca",
     "source": "https://lecarrefour.cssp.gouv.qc.ca/files/2016/01/Calendrier-des-portes-ouvertes-2026-2027.pdf"
-   }
+   },
+   "lat": 45.513578,
+   "lng": -73.671372,
+   "address": "625, Avenue Sainte-Croix, Montréal"
   },
   {
    "name": "Cégep de Sorel-Tracy",
@@ -622,7 +679,10 @@
     "date": "2027-01-27",
     "url": "https://www.cegepst.qc.ca",
     "source": "https://lecarrefour.cssp.gouv.qc.ca/files/2016/01/Calendrier-des-portes-ouvertes-2026-2027.pdf"
-   }
+   },
+   "lat": 46.014438,
+   "lng": -73.14893,
+   "address": "Boulevard de Tracy, Sorel-Tracy"
   },
   {
    "name": "Collège de Valleyfield",
@@ -641,7 +701,10 @@
      "code": "500.A1"
     }
    ],
-   "openHouse": {}
+   "openHouse": {},
+   "lat": 45.252255,
+   "lng": -74.132894,
+   "address": "169, rue Champlain, Salaberry-de-Valleyfield"
   },
   {
    "name": "Vanier College",
@@ -667,7 +730,10 @@
     "date": "2027-02-02",
     "url": "https://www.vaniercollege.qc.ca",
     "source": "https://lecarrefour.cssp.gouv.qc.ca/files/2016/01/Calendrier-des-portes-ouvertes-2026-2027.pdf"
-   }
+   },
+   "lat": 45.516105,
+   "lng": -73.676358,
+   "address": "821, Avenue Sainte-Croix, Montréal"
   },
   {
    "name": "Cégep du Vieux Montréal",
@@ -690,7 +756,10 @@
     "date": "2027-02-03",
     "url": "https://www.cvm.qc.ca",
     "source": "https://lecarrefour.cssp.gouv.qc.ca/files/2016/01/Calendrier-des-portes-ouvertes-2026-2027.pdf"
-   }
+   },
+   "lat": 45.514539,
+   "lng": -73.566621,
+   "address": "255, Rue Ontario Est, Montréal"
   },
   {
    "name": "Champlain College Saint-Lambert",
@@ -714,7 +783,10 @@
     "zh": "不走 SRAM（SRASL/学校系统）",
     "en": "Not in SRAM",
     "fr": "Hors SRAM"
-   }
+   },
+   "lat": 45.516967,
+   "lng": -73.520671,
+   "address": "900, Rue Riverside, Saint-Lambert"
   },
   {
    "name": "Marianopolis College",
@@ -774,7 +846,10 @@
      "scoreSource": "https://marianopolis.edu/future-students/entrance-requirements/"
     }
    ],
-   "openHouse": {}
+   "openHouse": {},
+   "lat": 45.481239,
+   "lng": -73.61221,
+   "address": "4873, Avenue Westmount, Montréal"
   },
   {
    "name": "Collège Jean-de-Brébeuf",
@@ -829,7 +904,10 @@
     "date": "2027-01-28",
     "url": "https://www.brebeuf.qc.ca/journees-portes-ouvertes/",
     "source": "https://www.brebeuf.qc.ca/journees-portes-ouvertes/"
-   }
+   },
+   "lat": 45.501555,
+   "lng": -73.622883,
+   "address": "3200, Chemin de la Côte-Sainte-Catherine, Montréal"
   }
  ]
 }
