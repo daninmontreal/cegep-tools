@@ -21,7 +21,7 @@
   .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 0}
   select,input{font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
   .tabs{display:flex;gap:4px;margin-top:14px}
-  .tab{flex:1;text-align:center;padding:10px 4px;background:#e8edf1;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;cursor:pointer;font-size:15px}
+  .tab{flex:1;text-align:center;padding:10px 3px;line-height:1.3;background:#e8edf1;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;cursor:pointer;font-size:15px}
   .tab.on{background:var(--card);font-weight:700;color:var(--accent-dark)}
   main{background:var(--card);border:1px solid var(--line);border-radius:0 0 8px 8px;padding:16px 14px 20px;margin-bottom:18px}
   .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
@@ -83,7 +83,42 @@
   .checklist label{display:block;padding:5px 0;font-size:15px;cursor:pointer}
   .checklist input{width:18px;height:18px;vertical-align:-3px;margin-right:8px}
   .ans-review{white-space:pre-wrap;background:#f8fafc;border:1px solid var(--line);border-radius:6px;padding:9px 12px;font-size:14.5px;line-height:1.6;margin:6px 0}
-  @media(max-width:560px){.tab{font-size:13px;padding:9px 2px}}
+  @media(max-width:560px){.tab{font-size:11.5px;padding:9px 1px;line-height:1.25}}
+  .guide-intro{font-size:15px;line-height:1.65;margin-bottom:6px}
+  .flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:12px 0}
+  .flowbox{flex:1 1 120px;border:2px solid var(--accent);border-radius:10px;padding:10px;background:#eef6fd;text-align:center}
+  .flowbox b{display:block;font-size:15px;color:var(--accent-dark);margin-bottom:4px}
+  .flowbox span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block}
+  .flowbox.alt{border-color:var(--ok);background:#f0fdf4}.flowbox.alt b{color:var(--ok)}
+  .flowbox.warnb{border-color:var(--warn);background:#fffbeb}.flowbox.warnb b{color:var(--warn)}
+  .farrow{align-self:center;font-size:20px;color:var(--accent);padding:0 3px;font-weight:800}
+  @media(max-width:640px){.flow{flex-direction:column}.farrow{transform:rotate(90deg);padding:2px 0}}
+  .tlbar{display:grid;grid-template-columns:repeat(5,1fr);margin:18px 0 6px;position:relative}
+  .tlbar:before{content:'';position:absolute;left:10%;right:10%;top:9px;height:3px;background:var(--line)}
+  .tlpt{text-align:center;position:relative;padding:0 2px}
+  .tlpt i{display:block;width:18px;height:18px;border-radius:50%;background:var(--accent);margin:0 auto 6px;border:3px solid #fff;box-shadow:0 0 0 2px var(--accent)}
+  .tlpt.hot i{background:#dc2626;box-shadow:0 0 0 2px #dc2626}
+  .tlpt b{display:block;font-size:13px;color:var(--accent-dark)}
+  .tlpt span{font-size:11.5px;color:var(--muted);line-height:1.35;display:block}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0}
+  @media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+  .gcard{border:1px solid var(--line);border-radius:10px;padding:13px 14px}
+  .gcard h3{margin:0 0 7px;font-size:16px;color:var(--accent-dark)}
+  .gcard ul{margin:0;padding-left:18px;font-size:14px;line-height:1.65}
+  .gcard p{margin:0;font-size:14px;line-height:1.65}
+  .big-eq{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0;text-align:center}
+  .eqbox{border:2px solid var(--accent);border-radius:10px;padding:10px 16px;background:#eef6fd;font-weight:700;color:var(--accent-dark)}
+  .eqbox small{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:2px}
+  .eqbox.no{border-color:#dc2626;background:#fef2f2;color:#dc2626;text-decoration:line-through}
+  .eqop{font-size:22px;font-weight:800;color:var(--muted)}
+  .medcard{border:2px solid #7c3aed;border-radius:10px;padding:14px;background:#f5f3ff;margin-top:18px}
+  .medcard h3{margin:0 0 7px;color:#6d28d9;font-size:16px}
+  .medcard p{margin:0;font-size:14px;line-height:1.7}
+  .ptable{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+  .ptable th,.ptable td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.5}
+  .ptable th{background:#e8edf1;color:var(--accent-dark)}
+
 </style>
 </head>
 <body>
@@ -98,6 +133,7 @@
   </div>
   <div class="tabs">
     <div class="tab on" id="tabNews"></div>
+    <div class="tab" id="tabGuide"></div>
     <div class="tab" id="tabSchools"></div>
     <div class="tab" id="tabTimeline"></div>
     <div class="tab" id="tabMatch"></div>
@@ -109,6 +145,7 @@
     <div class="pre" id="newsHint" style="margin-bottom:12px"></div>
     <div id="newsList"></div>
   </section>
+  <section id="viewGuide" class="hidden"><div id="guideBody"></div></section>
   <section id="viewSchools" class="hidden">
     <div class="filters" id="langFilters"></div>
     <div class="controls" style="margin:0 0 12px">
@@ -152,13 +189,13 @@
     <div class="pre" id="casperDisclaimer" style="margin-top:14px"></div>
   </section>
 </main>
-<footer>v2026.12.27-cegep8 · <span id="footNote"></span></footer></div>
+<footer>v2026.12.27-cegep9 · <span id="footNote"></span></footer></div>
 <script>
 var PROXY='https://cegep-proxy.daninmontreal.workers.dev/?u=';
 var SRAM_PAGE='https://www.sram.qc.ca/fr/tout-sur-la-demande-admission/echeancier-dates-importantes/dec-regulier';
 var STR={
  zh:{title:'🎓 CEGEP 申请指南',subtitle:'大蒙特利尔公立 CEGEP · 专业、先修课、最后录取平均分、申请时间线',
-  year:'入学年份（秋季）',news:'📰 资讯',newsHint:'官方来源的最新公告与政策（法语原文），打开本页时实时抓取；抓不到的来源只显示直达链接。',newsLoading:'加载中…',newsFail:'实时抓取未成功，点标题到官网看最新资讯。',newsMore:'官网 →',newsTr:'译文',listView:'☰ 列表',mapView:'🗺 地图',mapHint:'点标记看学校；⭐ 为收藏学校。',details:'详情 →',progsCount:'个专业',favMax:'最多收藏 3 所，先取消一所再收藏新的。',fav:'收藏',schools:'🏫 学校专业',timeline:'🗓 时间线',match:'🎯 匹配',
+  year:'入学年份（秋季）',news:'📰 资讯',newsHint:'官方来源的最新公告与政策（法语原文），打开本页时实时抓取；抓不到的来源只显示直达链接。',newsLoading:'加载中…',newsFail:'实时抓取未成功，点标题到官网看最新资讯。',newsMore:'官网 →',newsTr:'译文',listView:'☰ 列表',mapView:'🗺 地图',mapHint:'点标记看学校；⭐ 为收藏学校。',details:'详情 →',progsCount:'个专业',favMax:'最多收藏 3 所，先取消一所再收藏新的。',fav:'收藏',guide:'📘 申请指南',schools:'🏫 学校专业',timeline:'🗓 时间线',match:'🎯 匹配',
   all:'全部',fr:'法语',en:'英语',allProg:'全部专业',search:'搜索学校…',
   contingent:'限额',lastAdmitted:'最后录取',noScore:'分数线待补充',prereq:'先修课',source:'来源',
   sram:'SRAM 申请',ownAdmission:'学校自有申请系统',openHouse:'开放日',ohPage:'开放日信息页',
@@ -192,7 +229,7 @@ var STR={
   evR3:'第 3 轮截止 23:59',evR3D:'最后一轮。提交：admission.sram.qc.ca',
   ohDesc:'去学校实地看专业、实验室和老师答疑。出发前到学校官网确认时间。'},
  en:{title:'🎓 CEGEP Admission Guide',subtitle:'Public CEGEPs in Greater Montréal · programs, prerequisites, last-admitted averages, timeline',
-  year:'Entry year (fall)',news:'📰 News',newsHint:'Latest official announcements and policy (in French), fetched live when this page opens; sources that cannot be fetched show a direct link only.',newsLoading:'Loading…',newsFail:'Live fetch failed — tap the source name for the latest on its site.',newsMore:'Website →',newsTr:'Translate',listView:'☰ List',mapView:'🗺 Map',mapHint:'Tap a marker for the school; ⭐ = favourite.',details:'Details →',progsCount:' programs',favMax:'Maximum 3 favourites — unstar one first.',fav:'Favourite',schools:'🏫 Schools',timeline:'🗓 Timeline',match:'🎯 Match',
+  year:'Entry year (fall)',news:'📰 News',newsHint:'Latest official announcements and policy (in French), fetched live when this page opens; sources that cannot be fetched show a direct link only.',newsLoading:'Loading…',newsFail:'Live fetch failed — tap the source name for the latest on its site.',newsMore:'Website →',newsTr:'Translate',listView:'☰ List',mapView:'🗺 Map',mapHint:'Tap a marker for the school; ⭐ = favourite.',details:'Details →',progsCount:' programs',favMax:'Maximum 3 favourites — unstar one first.',fav:'Favourite',guide:'📘 Application guide',schools:'🏫 Schools',timeline:'🗓 Timeline',match:'🎯 Match',
   all:'All',fr:'French',en:'English',allProg:'All programs',search:'Search schools…',
   contingent:'Limited enrolment',lastAdmitted:'Last admitted',noScore:'Cutoff to come',prereq:'Prerequisites',source:'source',
   sram:'Apply via SRAM',ownAdmission:'Own application system',openHouse:'Open house',ohPage:'Open-house page',
@@ -226,7 +263,7 @@ var STR={
   evR3:'Round 3 deadline 11:59 p.m.',evR3D:'Final round. Submit at admission.sram.qc.ca',
   ohDesc:'Visit the campus, labs and teachers. Confirm the time on the college website before going.'},
  fr:{title:'🎓 Guide d’admission au cégep',subtitle:'Cégeps publics du Grand Montréal · programmes, préalables, moyennes des derniers admis, échéancier',
-  year:'Année d’entrée (automne)',news:'📰 Actualités',newsHint:'Annonces et politiques officielles les plus récentes, consultées en direct à l’ouverture de cette page; les sources inaccessibles affichent seulement un lien direct.',newsLoading:'Chargement…',newsFail:'Consultation en direct impossible — touchez le nom de la source pour voir son site.',newsMore:'Site web →',newsTr:'Traduire',listView:'☰ Liste',mapView:'🗺 Carte',mapHint:'Touchez un repère pour voir l’établissement; ⭐ = favori.',details:'Détails →',progsCount:' programmes',favMax:'Maximum 3 favoris — retirez-en un d’abord.',fav:'Favori',schools:'🏫 Établissements',timeline:'🗓 Échéancier',match:'🎯 Correspondance',
+  year:'Année d’entrée (automne)',news:'📰 Actualités',newsHint:'Annonces et politiques officielles les plus récentes, consultées en direct à l’ouverture de cette page; les sources inaccessibles affichent seulement un lien direct.',newsLoading:'Chargement…',newsFail:'Consultation en direct impossible — touchez le nom de la source pour voir son site.',newsMore:'Site web →',newsTr:'Traduire',listView:'☰ Liste',mapView:'🗺 Carte',mapHint:'Touchez un repère pour voir l’établissement; ⭐ = favori.',details:'Détails →',progsCount:' programmes',favMax:'Maximum 3 favoris — retirez-en un d’abord.',fav:'Favori',guide:'📘 Guide d’admission',schools:'🏫 Établissements',timeline:'🗓 Échéancier',match:'🎯 Correspondance',
   all:'Tous',fr:'Français',en:'Anglais',allProg:'Tous les programmes',search:'Rechercher…',
   contingent:'Contingenté',lastAdmitted:'Dernier admis',noScore:'Moyenne à venir',prereq:'Préalables',source:'source',
   sram:'Admission SRAM',ownAdmission:'Système d’admission propre',openHouse:'Portes ouvertes',ohPage:'Page des portes ouvertes',
@@ -501,7 +538,7 @@ function applyLang(){
   $('title').textContent=T().title;$('subtitle').textContent=T().subtitle;
   $('yearLabel').textContent=T().year;
   $('tabNews').textContent=T().news;$('newsHint').textContent=T().newsHint;renderNews();if(typeof translateItems==='function')translateItems();
-  $('tabSchools').textContent=T().schools;$('tabTimeline').textContent=T().timeline;$('tabMatch').textContent=T().match;$('tabCasper').textContent=T().casper;
+  $('tabGuide').textContent=T().guide;renderGuide();$('tabSchools').textContent=T().schools;$('tabTimeline').textContent=T().timeline;$('tabMatch').textContent=T().match;$('tabCasper').textContent=T().casper;
   $('langZh').className=LANG==='zh'?'on':'';$('langEn').className=LANG==='en'?'on':'';$('langFr').className=LANG==='fr'?'on':'';
   $('searchBox').placeholder=T().search;$('viewListBtn').textContent=T().listView;$('viewMapBtn').textContent=T().mapView;$('mapHint').textContent=T().mapHint;if(schoolView==='map')initMap();
   $('tlTitle').textContent=T().tlTitle+' · '+YEAR;$('ohTitle').textContent=T().ohTitle;
@@ -525,12 +562,13 @@ function applyLang(){
 }
 function setLang(l){LANG=l;localStorage.setItem('cegepLang',l);if(l!=='fr')localStorage.setItem('mtlToolsLang',l);applyLang();}
 function showTab(name){
-  ['News','Schools','Timeline','Match','Casper'].forEach(function(n){
+  ['News','Guide','Schools','Timeline','Match','Casper'].forEach(function(n){
     $('view'+n).className=n===name?'':'hidden';
     $('tab'+n).className='tab'+(n===name?' on':'');
   });
 }
 $('tabNews').onclick=function(){showTab('News');loadNews();};
+$('tabGuide').onclick=function(){showTab('Guide');};
 $('tabSchools').onclick=function(){showTab('Schools');};
 $('tabTimeline').onclick=function(){showTab('Timeline');};
 $('tabMatch').onclick=function(){showTab('Match');};
@@ -914,6 +952,116 @@ function renderSpeak(){
   };
 }
 
+/* ---------- Application guide tab ---------- */
+var GUIDE={
+zh:{
+ intro:'魁省 CEGEP 申请分两条路：<b>SRAM</b>（蒙特利尔地区 32 所公立统一申请）和<b>学校直申</b>（Marianopolis、Brébeuf、Dawson、Champlain 等）。看懂下面这张图，整个流程就清楚了。',
+ h1:'① 全流程一览',
+ flow:[['🎒 中学 5 年级','sec5 在读，成绩决定录取'],['🧭 选校选专业','看开放日、查先修课、定 2–3 个目标'],['📝 提交申请','SRAM 或学校直申（见下）'],['🔁 三轮录取','1 月开放 → 3 月 1 日第 1 轮截止 → 4 月出结果'],['✅ 确认 + 注册','接受录取、交费、选课注册']],
+ tlTitle:'三轮时间线（以秋季入学为例，年份见「时间线」tab 实时日期）',
+ tl:[['1 月 12 日','申请开放',0],['3 月 1 日 23:59','第 1 轮截止 ⚠️ 热门专业在此招满',1],['4 月初','第 1 轮结果公布',0],['4 月下旬','第 2 轮截止（剩余名额）',0],['5 月下旬','第 3 轮截止（最后一轮）',0]],
+ h2:'② 两条申请路对比',
+ sramT:'SRAM 统一申请',sram:['覆盖大蒙特利尔 32 所公立 CEGEP','每轮只能选 <b>1 所学校 1 个专业</b>','申请费 <b>$30</b>，三轮共用一次申请','第 1 轮没录上，第 2/3 轮改选有剩余名额的专业','admission.sram.qc.ca 在线提交'],
+ directT:'学校直申',direct:['Marianopolis、Brébeuf（私立）','Dawson、Champlain Saint-Lambert（英文公立，不走 SRAM）','各校自己的申请系统与截止日（多为 3 月 1 日）','可与 SRAM 同时申请，互不影响','Marianopolis 可填第一 + 第二志愿'],
+ h3:'③ 录取看什么？',
+ eq1:'中学平均分（MGS）',eq1s:'sec4 + sec5 成绩',eq2:'先修课（préalables）',eq2s:'专业要求的科目必须修过',eqNo:'cote R',eqNoS:'那是 CEGEP 毕业申请大学才用的',
+ admitNote:'CEGEP 录取 = 中学平均分 + 先修课齐全。<b>限额专业（contingenté）</b>如自然科学、护理、警察技术竞争激烈，平均分越高越稳；非限额专业达标基本能进。',
+ h4:'④ 选校策略',
+ strat:[['🔥 第 1 轮冲刺','最想去的学校/专业放第 1 轮——热门专业只在这一轮有名额，错过就没有。'],['🛟 第 2/3 轮保底','第 1 轮落选不慌：第 2 轮公布剩余名额，改选稳妥的学校/专业。'],['🎯 一轮一志愿','SRAM 每轮只能报一个，所以第 1 轮的选择最关键；直申学校可同时报作双保险。']],
+ h5:'⑤ 申请清单',
+ checks:['定目标：2–3 所学校 + 专业，查清先修课要求','参加开放日（秋/冬），实地看学校','1 月申请开放后尽早建账号填资料','备好材料：成绩单、出生证明/身份文件（按系统要求上传）','交 $30 申请费（SRAM）','3 月 1 日 23:59 前提交第 1 轮 ⚠️ 不要拖到最后一晚','4 月查结果；录取后按学校通知确认注册并选课'],
+ h6:'⑥ 各专业先修课（préalables）',
+ pHead:['专业大类','中学先修课要求'],
+ pRows:[['自然科学 200.B1','数学 TS/SN 5 年级 + 化学 5 年级 + 物理 5 年级'],
+ ['人文科学 300.A1','一般要求数学 TS/SN 4 年级（各校不同）'],
+ ['艺术、文学与传播 500.A1','一般无特定理科要求'],
+ ['技术类（如护理、计算机）','各专业不同，常见数学/科学要求，务必逐校查']],
+ sec4Note:'⚠️ <b>sec4 选课提醒</b>：想读自然科学，sec4 就要选数学 SN/TS（不要 CST）+ 科学 STE，这样 sec5 才能修化学和物理。sec4 选错，sec5 来不及补。',
+ medT:'🩺 想当医生？医学通道简述',
+ med:'魁省可 CEGEP 毕业直接申请医学院（不用本科）：读自然科学 DEC 200.B1（Health/Pure profile 不影响），先修课生物 2 门、化学 3 门（含 有机）、物理 3 门、数学 3 门。筛选三步：<b>cote R</b>（最低约 33，录取平均 36–37）→ <b>Casper</b> 情境判断测试（本站有模拟 tab）→ <b>MEM/MMI</b> 多站面试定录取。四校：McGill Med-P（英文，92 名额，CV 占 10%）、UdeM、Laval、Sherbrooke（法语，不看 CV），申请截止 3 月 1 日。志愿者经历对 McGill 的 CV 有帮助，法语三校不要求。'
+},
+en:{
+ intro:'Applying to CEGEP in Québec follows two routes: <b>SRAM</b> (one application for 32 public cégeps in the Montréal region) and <b>direct application</b> (Marianopolis, Brébeuf, Dawson, Champlain, etc.). This page walks through the whole process.',
+ h1:'① The process at a glance',
+ flow:[['🎒 Secondary V','Your sec 4–5 grades drive admission'],['🧭 Choose schools & programs','Open houses, prerequisites, 2–3 targets'],['📝 Apply','SRAM or direct (see below)'],['🔁 Three rounds','Opens in January → round 1 deadline March 1 → decisions in April'],['✅ Confirm & register','Accept the offer, pay fees, choose courses']],
+ tlTitle:'Three-round timeline (fall entry; see Timeline tab for live dates)',
+ tl:[['Jan 12','Applications open',0],['Mar 1, 11:59 p.m.','Round 1 deadline ⚠️ popular programs fill here',1],['Early April','Round 1 decisions',0],['Late April','Round 2 deadline (places left)',0],['Late May','Round 3 deadline (final round)',0]],
+ h2:'② The two application routes',
+ sramT:'SRAM (centralized)',sram:['Covers 32 public cégeps in Greater Montréal','One program at one college per round','<b>$30</b> fee covers all three rounds','Not admitted in round 1? Choose a program with places left in rounds 2–3','Apply online at admission.sram.qc.ca'],
+ directT:'Direct application',direct:['Marianopolis, Brébeuf (private)','Dawson, Champlain Saint-Lambert (English public, not in SRAM)','Each college has its own system and deadline (often March 1)','Can apply alongside SRAM — no conflict','Marianopolis allows a first and second choice'],
+ h3:'③ What does admission look at?',
+ eq1:'Secondary average (MGS)',eq1s:'Sec 4 + sec 5 grades',eq2:'Prerequisites (préalables)',eq2s:'Required subjects must be completed',eqNo:'R-score (cote R)',eqNoS:'That is for university admission after CEGEP',
+ admitNote:'CEGEP admission = secondary average + prerequisites met. <b>Limited-enrolment (contingenté) programs</b> such as Science, Nursing and Police Technology are competitive — the higher your average, the safer. Non-limited programs admit most qualified applicants.',
+ h4:'④ Strategy',
+ strat:[['🔥 Reach in round 1','Put your top choice in round 1 — popular programs only have places then.'],['🛟 Rounds 2–3 as safety net','Missed round 1? Places left are posted for round 2; pick a safer option.'],['🎯 One choice per round','SRAM allows a single choice per round, so round 1 matters most; add direct applications as insurance.']],
+ h5:'⑤ Application checklist',
+ checks:['Pick 2–3 target colleges/programs and check prerequisites','Attend open houses (fall/winter)','Create your account early when applications open in January','Prepare documents: transcripts, birth certificate / ID as requested','Pay the $30 SRAM fee','Submit round 1 before March 1, 11:59 p.m. ⚠️ do not wait for the last evening','Check decisions in April; confirm registration and choose courses'],
+ h6:'⑥ Prerequisites by program family',
+ pHead:['Program family','Secondary prerequisites'],
+ pRows:[['Science 200.B1','Math TS/SN sec 5 + Chemistry sec 5 + Physics sec 5'],
+ ['Social Science 300.A1','Usually Math TS/SN sec 4 (varies by college)'],
+ ['Arts, Literature & Communication 500.A1','Usually no specific science requirement'],
+ ['Technical programs (e.g. Nursing, Computer Science)','Varies — math/science often required; check each college']],
+ sec4Note:'⚠️ <b>Sec 4 course-choice warning</b>: for Science, choose Math SN/TS (not CST) and STE science in sec 4 so chemistry and physics are possible in sec 5. Wrong sec 4 choices cannot be fixed in time.',
+ medT:'🩺 Thinking medicine? The pathway in brief',
+ med:'In Québec you can apply to medical school straight from CEGEP (no bachelor’s degree): complete the Science DEC 200.B1 (Health vs Pure profile does not matter) with Biology ×2, Chemistry ×3 (incl. organic), Physics ×3, Math ×3. Selection is three steps: <b>R-score</b> (minimum ≈33, admitted average 36–37) → <b>Casper</b> situational-judgment test (practice tab on this site) → <b>MEM/MMI</b> interviews decide offers. Four schools: McGill Med-P (English, 92 seats, CV counts 10%), UdeM, Laval, Sherbrooke (French, no CV); deadline March 1. Volunteering helps the McGill CV; the francophone schools do not require it.'
+},
+fr:{
+ intro:'L’admission au cégep au Québec suit deux voies : le <b>SRAM</b> (une demande pour 32 cégeps publics de la région de Montréal) et l’<b>admission directe</b> (Marianopolis, Brébeuf, Dawson, Champlain, etc.). Voici tout le processus en images.',
+ h1:'① Le processus en un coup d’œil',
+ flow:[['🎒 Secondaire 5','Vos résultats de sec. 4 et 5 comptent'],['🧭 Choisir cégeps et programmes','Portes ouvertes, préalables, 2–3 cibles'],['📝 Déposer la demande','SRAM ou directe (voir ci-dessous)'],['🔁 Trois tours','Ouverture en janvier → 1er tour le 1er mars → réponses en avril'],['✅ Confirmer et s’inscrire','Accepter l’offre, payer, choisir ses cours']],
+ tlTitle:'Échéancier des trois tours (entrée d’automne; dates en direct dans l’onglet Échéancier)',
+ tl:[['12 janvier','Ouverture des demandes',0],['1er mars, 23 h 59','Date limite du 1er tour ⚠️ les programmes populaires se remplissent',1],['Début avril','Réponses du 1er tour',0],['Fin avril','Date limite du 2e tour (places restantes)',0],['Fin mai','Date limite du 3e tour (dernier tour)',0]],
+ h2:'② Les deux voies d’admission',
+ sramT:'SRAM (centralisé)',sram:['32 cégeps publics du Grand Montréal','Un seul programme dans un seul cégep par tour','Frais de <b>30 $</b> pour les trois tours','Refusé au 1er tour? Choisissez un programme avec des places aux tours 2–3','Demande en ligne sur admission.sram.qc.ca'],
+ directT:'Admission directe',direct:['Marianopolis, Brébeuf (privés)','Dawson, Champlain Saint-Lambert (publics anglophones, hors SRAM)','Chaque cégep a son système et sa date limite (souvent le 1er mars)','Compatible avec une demande SRAM','Marianopolis permet un 1er et un 2e choix'],
+ h3:'③ Sur quoi repose l’admission?',
+ eq1:'Moyenne au secondaire (MGS)',eq1s:'Résultats de sec. 4 et 5',eq2:'Préalables',eq2s:'Les matières exigées doivent être réussies',eqNo:'Cote R',eqNoS:'Elle sert à l’admission universitaire après le cégep',
+ admitNote:'Admission au cégep = moyenne au secondaire + préalables réussis. Les <b>programmes contingentés</b> (Sciences de la nature, Soins infirmiers, Techniques policières…) sont compétitifs : plus la moyenne est haute, plus c’est sûr. Les programmes non contingentés admettent la plupart des candidats qualifiés.',
+ h4:'④ Stratégie',
+ strat:[['🔥 Viser haut au 1er tour','Mettez votre premier choix au 1er tour — les programmes populaires n’ont des places qu’à ce moment.'],['🛟 Tours 2–3 en filet de sécurité','Refusé au 1er tour? Les places restantes sont affichées pour le 2e tour.'],['🎯 Un choix par tour','Le SRAM ne permet qu’un choix par tour : le 1er tour est décisif; ajoutez des demandes directes en assurance.']],
+ h5:'⑤ Liste de vérification',
+ checks:['Choisir 2–3 cégeps/programmes cibles et vérifier les préalables','Visiter les portes ouvertes (automne/hiver)','Créer son compte tôt à l’ouverture en janvier','Préparer les documents : relevés de notes, certificat de naissance / pièce d’identité selon les exigences','Payer les frais SRAM de 30 $','Soumettre le 1er tour avant le 1er mars, 23 h 59 ⚠️ n’attendez pas le dernier soir','Consulter les réponses en avril; confirmer l’inscription et choisir ses cours'],
+ h6:'⑥ Préalables par famille de programmes',
+ pHead:['Famille de programmes','Préalables au secondaire'],
+ pRows:[['Sciences de la nature 200.B1','Mathématiques TS/SN de 5e + Chimie de 5e + Physique de 5e'],
+ ['Sciences humaines 300.A1','Habituellement mathématiques TS/SN de 4e (varie selon le cégep)'],
+ ['Arts, lettres et communication 500.A1','Habituellement aucune exigence scientifique précise'],
+ ['Programmes techniques (ex. Soins infirmiers, Informatique)','Variable — mathématiques/sciences souvent exigées; vérifiez chaque cégep']],
+ sec4Note:'⚠️ <b>Choix de cours en secondaire 4</b> : pour Sciences de la nature, choisissez mathématiques SN/TS (pas CST) et sciences STE en sec. 4, sinon chimie et physique seront impossibles en sec. 5.',
+ medT:'🩺 La médecine vous intéresse? Le parcours en bref',
+ med:'Au Québec, on peut entrer en médecine directement après le cégep (sans baccalauréat) : DEC en Sciences de la nature 200.B1 (profil Santé ou Pur et appliqué sans importance), avec biologie ×2, chimie ×3 (dont organique), physique ×3, mathématiques ×3. Sélection en trois étapes : <b>cote R</b> (minimum ≈33, moyenne des admis 36–37) → <b>Casper</b>, test de jugement situationnel (onglet de pratique sur ce site) → <b>MEM</b> (mini-entrevues) qui décident des offres. Quatre facultés : McGill Med-P (anglais, 92 places, CV = 10 %), UdeM, Laval, Sherbrooke (français, sans CV); date limite le 1er mars. Le bénévolat aide le CV de McGill; les facultés francophones ne l’exigent pas.'
+}};
+function renderGuide(){
+  var el=$('guideBody');if(!el)return;var G=GUIDE[LANG]||GUIDE.zh;
+  var h='<div class="guide-intro">'+G.intro+'</div>';
+  h+='<h2>'+G.h1+'</h2><div class="flow">'
+    +G.flow.map(function(f,i){return (i?'<div class="farrow">➜</div>':'')
+      +'<div class="flowbox'+(i===3?' warnb':i===4?' alt':'')+'"><b>'+f[0]+'</b><span>'+f[1]+'</span></div>';}).join('')
+    +'</div>';
+  h+='<div class="pre">'+G.tlTitle+'</div><div class="tlbar">'
+    +G.tl.map(function(t){return '<div class="tlpt'+(t[2]?' hot':'')+'"><i></i><b>'+t[0]+'</b><span>'+t[1]+'</span></div>';}).join('')
+    +'</div>';
+  h+='<h2>'+G.h2+'</h2><div class="grid2">'
+    +'<div class="gcard"><h3>🏛 '+G.sramT+'</h3><ul>'+G.sram.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>'
+    +'<div class="gcard"><h3>✉️ '+G.directT+'</h3><ul>'+G.direct.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div></div>';
+  h+='<h2>'+G.h3+'</h2><div class="big-eq">'
+    +'<div class="eqbox">'+G.eq1+'<small>'+G.eq1s+'</small></div><div class="eqop">+</div>'
+    +'<div class="eqbox">'+G.eq2+'<small>'+G.eq2s+'</small></div><div class="eqop">≠</div>'
+    +'<div class="eqbox no">'+G.eqNo+'<small style="text-decoration:none">'+G.eqNoS+'</small></div></div>'
+    +'<div class="note">'+G.admitNote+'</div>';
+  h+='<h2>'+G.h4+'</h2><div class="grid3">'
+    +G.strat.map(function(x){return '<div class="gcard"><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>';}).join('')+'</div>';
+  h+='<h2>'+G.h5+'</h2><div class="checklist">'
+    +G.checks.map(function(c){return '<label><input type="checkbox">'+c+'</label>';}).join('')+'</div>';
+  h+='<h2>'+G.h6+'</h2><table class="ptable"><tr><th>'+G.pHead[0]+'</th><th>'+G.pHead[1]+'</th></tr>'
+    +G.pRows.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td></tr>';}).join('')+'</table>'
+    +'<div class="note">'+G.sec4Note+'</div>';
+  h+='<div class="medcard"><h3>'+G.medT+'</h3><p>'+G.med+'</p></div>';
+  el.innerHTML=h;
+}
+
+
 fetch('data.json').then(function(r){return r.json();}).then(function(d){
   DATA=d;
   var sel=$('yearSel'),start=nextEntryYear();
@@ -924,6 +1072,7 @@ fetch('data.json').then(function(r){return r.json();}).then(function(d){
   sel.onchange=function(){YEAR=+sel.value;applyLang();};
   applyLang();fetchLiveDates();loadNews();
   if(location.hash==='#map'){showTab('Schools');setSchoolView('map');}
+  if(location.hash==='#guide'){showTab('Guide');}
   if(location.hash==='#casper'){showTab('Casper');loadCasper();}
 });
 </script>
