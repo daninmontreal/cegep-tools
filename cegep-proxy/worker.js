@@ -12,7 +12,8 @@ const ALLOWED_HOSTS = new Set([
   'www.crosemont.qc.ca', 'www.cegepsth.qc.ca', 'www.cstjean.qc.ca',
   'www.cegepsl.qc.ca', 'www.cegepst.qc.ca', 'www.colval.qc.ca',
   'www.vaniercollege.qc.ca', 'www.cvm.qc.ca', 'www.champlainonline.com',
-  'www.ena.ca', 'www.quebec.ca', 'marianopolis.edu', 'www.brebeuf.qc.ca', 'brebeuf.qc.ca',
+  'www.ena.ca', 'www.quebec.ca', 'quebec.ca',
+  'api.mymemory.translated.net', 'www.sracq.qc.ca', 'sracq.qc.ca', 'fedecegeps.ca', 'www.fedecegeps.ca', 'marianopolis.edu', 'www.brebeuf.qc.ca', 'brebeuf.qc.ca',
 ]);
 const ALLOWED_ORIGIN = 'https://daninmontreal.github.io';
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
