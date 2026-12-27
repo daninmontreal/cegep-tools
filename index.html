@@ -97,7 +97,7 @@
     <div id="matchResult"></div>
   </section>
 </main>
-<footer>v2026.12.27-cegep2 · <span id="footNote"></span></footer></div>
+<footer>v2026.12.27-cegep3 · <span id="footNote"></span></footer></div>
 <script>
 var PROXY='https://cegep-proxy.daninmontreal.workers.dev/?u=';
 var SRAM_PAGE='https://www.sram.qc.ca/fr/tout-sur-la-demande-admission/echeancier-dates-importantes/dec-regulier';
@@ -203,7 +203,12 @@ function renderSchools(){
     });
     html+='</div>';
   });
-  $('schoolList').innerHTML=html||'<div class="pre">—</div>';
+  var noteHtml='';
+  if(!prog||prog==='200.B1'){
+    var b1=DATA.programs.filter(function(p){return p.code==='200.B1';})[0];
+    if(b1&&b1.note)noteHtml='<div class="school" style="background:#f0f7f4"><div class="pre" style="font-size:13.5px;color:var(--text)">'+esc(b1.note[LANG]||b1.note.fr)+'</div></div>';
+  }
+  $('schoolList').innerHTML=noteHtml+(html||'<div class="pre">—</div>');
 }
 /* SRAM dates: known pattern; 2027 confirmed, others expected */
 function sramEvents(year){
