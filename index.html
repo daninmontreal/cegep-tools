@@ -48,6 +48,13 @@
   h2:first-child{margin-top:0}
   .group-h{font-size:16px;margin:16px 0 8px}
   footer{text-align:center;color:var(--muted);font-size:12px;padding:6px 0 26px}
+  .news-src{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:12px}
+  .news-src h3{margin:0 0 2px;font-size:16px}
+  .news-src h3 a{color:var(--accent-dark);text-decoration:none}
+  .news-item{display:flex;gap:12px;padding:8px 0;border-top:1px solid #eef2f5;font-size:14.5px}
+  .news-item a{color:var(--ink);text-decoration:none}
+  .news-item a:hover{color:var(--accent);text-decoration:underline}
+  .news-date{color:var(--muted);font-size:12.5px;white-space:nowrap;padding-top:2px;min-width:82px}
   .hidden{display:none}
   @media(max-width:560px){.date{min-width:88px}.tab{font-size:14px}}
 </style>
@@ -63,13 +70,18 @@
     <select id="yearSel"></select>
   </div>
   <div class="tabs">
-    <div class="tab on" id="tabSchools"></div>
+    <div class="tab on" id="tabNews"></div>
+    <div class="tab" id="tabSchools"></div>
     <div class="tab" id="tabTimeline"></div>
     <div class="tab" id="tabMatch"></div>
   </div>
 </div></header>
 <div class="wrap"><main>
-  <section id="viewSchools">
+  <section id="viewNews">
+    <div class="pre" id="newsHint" style="margin-bottom:12px"></div>
+    <div id="newsList"></div>
+  </section>
+  <section id="viewSchools" class="hidden">
     <div class="filters" id="langFilters"></div>
     <div class="controls" style="margin:0 0 12px">
       <select id="progSel"></select>
@@ -97,13 +109,13 @@
     <div id="matchResult"></div>
   </section>
 </main>
-<footer>v2026.12.27-cegep3 · <span id="footNote"></span></footer></div>
+<footer>v2026.12.27-cegep5 · <span id="footNote"></span></footer></div>
 <script>
 var PROXY='https://cegep-proxy.daninmontreal.workers.dev/?u=';
 var SRAM_PAGE='https://www.sram.qc.ca/fr/tout-sur-la-demande-admission/echeancier-dates-importantes/dec-regulier';
 var STR={
  zh:{title:'🎓 CEGEP 申请指南',subtitle:'大蒙特利尔公立 CEGEP · 专业、先修课、最后录取平均分、申请时间线',
-  year:'入学年份（秋季）',schools:'🏫 学校专业',timeline:'🗓 时间线',match:'🎯 匹配',
+  year:'入学年份（秋季）',news:'📰 资讯',newsHint:'官方来源的最新公告与政策（法语原文），打开本页时实时抓取；抓不到的来源只显示直达链接。',newsLoading:'加载中…',newsFail:'实时抓取未成功，点标题到官网看最新资讯。',newsMore:'官网 →',newsTr:'译文',schools:'🏫 学校专业',timeline:'🗓 时间线',match:'🎯 匹配',
   all:'全部',fr:'法语',en:'英语',allProg:'全部专业',search:'搜索学校…',
   contingent:'限额',lastAdmitted:'最后录取',noScore:'分数线待补充',prereq:'先修课',source:'来源',
   sram:'SRAM 申请',ownAdmission:'学校自有申请系统',openHouse:'开放日',ohPage:'开放日信息页',
@@ -124,7 +136,7 @@ var STR={
   evR3:'第 3 轮截止 23:59',evR3D:'最后一轮。提交：admission.sram.qc.ca',
   ohDesc:'去学校实地看专业、实验室和老师答疑。出发前到学校官网确认时间。'},
  en:{title:'🎓 CEGEP Admission Guide',subtitle:'Public CEGEPs in Greater Montréal · programs, prerequisites, last-admitted averages, timeline',
-  year:'Entry year (fall)',schools:'🏫 Schools',timeline:'🗓 Timeline',match:'🎯 Match',
+  year:'Entry year (fall)',news:'📰 News',newsHint:'Latest official announcements and policy (in French), fetched live when this page opens; sources that cannot be fetched show a direct link only.',newsLoading:'Loading…',newsFail:'Live fetch failed — tap the source name for the latest on its site.',newsMore:'Website →',newsTr:'Translate',schools:'🏫 Schools',timeline:'🗓 Timeline',match:'🎯 Match',
   all:'All',fr:'French',en:'English',allProg:'All programs',search:'Search schools…',
   contingent:'Limited enrolment',lastAdmitted:'Last admitted',noScore:'Cutoff to come',prereq:'Prerequisites',source:'source',
   sram:'Apply via SRAM',ownAdmission:'Own application system',openHouse:'Open house',ohPage:'Open-house page',
@@ -145,7 +157,7 @@ var STR={
   evR3:'Round 3 deadline 11:59 p.m.',evR3D:'Final round. Submit at admission.sram.qc.ca',
   ohDesc:'Visit the campus, labs and teachers. Confirm the time on the college website before going.'},
  fr:{title:'🎓 Guide d’admission au cégep',subtitle:'Cégeps publics du Grand Montréal · programmes, préalables, moyennes des derniers admis, échéancier',
-  year:'Année d’entrée (automne)',schools:'🏫 Établissements',timeline:'🗓 Échéancier',match:'🎯 Correspondance',
+  year:'Année d’entrée (automne)',news:'📰 Actualités',newsHint:'Annonces et politiques officielles les plus récentes, consultées en direct à l’ouverture de cette page; les sources inaccessibles affichent seulement un lien direct.',newsLoading:'Chargement…',newsFail:'Consultation en direct impossible — touchez le nom de la source pour voir son site.',newsMore:'Site web →',newsTr:'Traduire',schools:'🏫 Établissements',timeline:'🗓 Échéancier',match:'🎯 Correspondance',
   all:'Tous',fr:'Français',en:'Anglais',allProg:'Tous les programmes',search:'Rechercher…',
   contingent:'Contingenté',lastAdmitted:'Dernier admis',noScore:'Moyenne à venir',prereq:'Préalables',source:'source',
   sram:'Admission SRAM',ownAdmission:'Système d’admission propre',openHouse:'Portes ouvertes',ohPage:'Page des portes ouvertes',
@@ -305,6 +317,7 @@ function applyLang(){
   document.documentElement.lang=LANG==='zh'?'zh-CN':LANG;
   $('title').textContent=T().title;$('subtitle').textContent=T().subtitle;
   $('yearLabel').textContent=T().year;
+  $('tabNews').textContent=T().news;$('newsHint').textContent=T().newsHint;renderNews();if(typeof translateItems==='function')translateItems();
   $('tabSchools').textContent=T().schools;$('tabTimeline').textContent=T().timeline;$('tabMatch').textContent=T().match;
   $('langZh').className=LANG==='zh'?'on':'';$('langEn').className=LANG==='en'?'on':'';$('langFr').className=LANG==='fr'?'on':'';
   $('searchBox').placeholder=T().search;
@@ -329,11 +342,12 @@ function applyLang(){
 }
 function setLang(l){LANG=l;localStorage.setItem('cegepLang',l);if(l!=='fr')localStorage.setItem('mtlToolsLang',l);applyLang();}
 function showTab(name){
-  ['Schools','Timeline','Match'].forEach(function(n){
+  ['News','Schools','Timeline','Match'].forEach(function(n){
     $('view'+n).className=n===name?'':'hidden';
     $('tab'+n).className='tab'+(n===name?' on':'');
   });
 }
+$('tabNews').onclick=function(){showTab('News');loadNews();};
 $('tabSchools').onclick=function(){showTab('Schools');};
 $('tabTimeline').onclick=function(){showTab('Timeline');};
 $('tabMatch').onclick=function(){showTab('Match');};
@@ -346,6 +360,139 @@ $('icsBtn').onclick=exportIcs;
 $('matchBtn').onclick=renderMatch;
 $('avgInput').oninput=renderMatch;
 $('matchProgSel').onchange=renderMatch;
+
+/* ---------- News tab: live official announcements via proxy ---------- */
+var NEWS_SOURCES=[
+ {id:'sram',name:'SRAM — Montréal admission',url:'https://www.sram.qc.ca/fr',pattern:/sram\.qc\.ca\/fr\//},
+ {id:'sracq',name:'SRACQ — Québec admission',url:'https://www.sracq.qc.ca/',pattern:/sracq\.qc\.ca/},
+ {id:'fede',name:'Fédération des cégeps',url:'https://fedecegeps.ca/publications/',pattern:/fedecegeps\.ca\/(communiques|publications)\//},
+ {id:'mes',name:'Gouvernement du Québec — Nouvelles',url:'https://www.quebec.ca/nouvelles',pattern:/quebec\.ca\/nouvelles\/actualites\/details\//,
+  keywords:/cégep|collégial|enseignement supérieur|étudiant|scolarité|universit|éducation/i}
+];
+var newsState={}; /* id -> {status:'loading'|'ok'|'fail',items:[]} */
+var FR_MONTHS={janvier:1,février:2,fevrier:2,mars:3,avril:4,mai:5,juin:6,juillet:7,août:8,aout:8,septembre:9,octobre:10,novembre:11,décembre:12,decembre:12};
+function parseFrDate(text){
+  var m=text.match(/(\d{1,2})(?:er)?\s+(janvier|février|fevrier|mars|avril|mai|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre)\s+(\d{4})/i);
+  if(m)return {iso:m[3]+'-'+('0'+FR_MONTHS[m[2].toLowerCase()]).slice(-2)+'-'+('0'+m[1]).slice(-2),raw:m[0]};
+  m=text.match(/(\d{1,2})\s*\|\s*(\d{1,2})\s*\|\s*(\d{4})/);
+  if(m)return {iso:m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2),raw:m[0]};
+  m=text.match(/(\d{4})-(\d{2})-(\d{2})/);
+  if(m)return {iso:m[0],raw:m[0]};
+  return null;
+}
+function parseNews(html,src){
+  var doc=new DOMParser().parseFromString(html,'text/html');
+  var items=[],seen={};
+  Array.prototype.forEach.call(doc.querySelectorAll('a[href]'),function(a){
+    var href;try{href=new URL(a.getAttribute('href'),src.url).href;}catch(e){return;}
+    if(!/^https:/.test(href))return;
+    var text=(a.textContent||'').replace(/\s+/g,' ').trim();
+    if(text.length<20||text.length>220)return;
+    var parentText=a.parentElement?(a.parentElement.textContent||'').replace(/\s+/g,' ').trim():'';
+    var d=parseFrDate(text)||parseFrDate(parentText.slice(0,300));
+    var title=text;
+    if(d)title=title.replace(d.raw,'').replace(/[,·|]\s*\d{1,2}\s*h\s*\d{0,2}\s*$/,'').trim();
+    if(title.length<15)return;
+    var key=href+'|'+title.toLowerCase();
+    if(seen[key])return;seen[key]=1;
+    var score=(src.pattern.test(href)?3:0)+(d?2:0);
+    if(score<2)return;
+    items.push({title:title,href:href,date:d?d.iso:'',score:score});
+  });
+  if(src.keywords){
+    var rel=items.filter(function(it){return src.keywords.test(it.title);});
+    if(rel.length)items=rel;
+  }
+  items.sort(function(x,y){
+    if(x.date&&y.date)return x.date<y.date?1:-1;
+    if(x.date)return -1;if(y.date)return 1;
+    return y.score-x.score;
+  });
+  items=items.slice(0,8);
+  if(items.length<2){ /* heading fallback (announcement-style homepages) */
+    var heads=[],hseen={};
+    Array.prototype.forEach.call(doc.querySelectorAll('h2,h3,h4,h5,h6'),function(h){
+      var t=(h.textContent||'').replace(/\s+/g,' ').trim();
+      if(t.length<10||t.length>140||hseen[t])return;hseen[t]=1;
+      heads.push({title:t,href:src.url,date:'',score:0});
+    });
+    if(heads.length>items.length)items=heads.slice(0,8);
+  }
+  return items;
+}
+function renderNews(){
+  var el=$('newsList');if(!el)return;
+  el.innerHTML=NEWS_SOURCES.map(function(src){
+    var st=newsState[src.id];
+    var body;
+    if(!st||st.status==='loading')body='<div class="pre" style="padding:8px 0">'+T().newsLoading+'</div>';
+    else if(st.status==='fail'||!st.items.length)body='<div class="pre" style="padding:8px 0">'+T().newsFail+'</div>';
+    else body=st.items.map(function(it){
+      var tr=(LANG!=='fr'&&it.tr&&it.tr[LANG])?it.tr[LANG]:'';
+      var main=tr||it.title;
+      var gt=LANG==='zh'?'zh-CN':'en';
+      return '<div class="news-item"><span class="news-date">'+esc(it.date||'—')+'</span><span>'
+        +'<a href="'+esc(it.href)+'" target="_blank" rel="noopener">'+esc(main)+'</a>'
+        +(tr?'<div class="pre">'+esc(it.title)+'</div>':'')
+        +(LANG!=='fr'?' <a href="https://translate.google.com/translate?sl=fr&tl='+gt+'&u='+encodeURIComponent(it.href)+'" target="_blank" rel="noopener" style="color:var(--accent);font-size:12.5px">'+T().newsTr+'</a>':'')
+        +'</span></div>';
+    }).join('');
+    return '<div class="news-src"><h3><a href="'+esc(src.url)+'" target="_blank" rel="noopener">'+esc(src.name)+'</a></h3>'
+      +'<div class="meta"><a href="'+esc(src.url)+'" target="_blank" rel="noopener" style="color:var(--accent)">'+T().newsMore+'</a></div>'
+      +body+'</div>';
+  }).join('');
+}
+
+/* headline translation via MyMemory (free quota), cached in localStorage */
+var trInFlight={};
+function trKey(lang,title){var h=0;for(var i=0;i<title.length;i++){h=((h<<5)-h+title.charCodeAt(i))|0;}return 'cegepTr_'+lang+'_'+h;}
+function translateItems(){
+  if(LANG==='fr')return;
+  var lang=LANG,pair=lang==='zh'?'fr|zh-CN':'fr|en';
+  NEWS_SOURCES.forEach(function(src){
+    var st=newsState[src.id];if(!st||!st.items)return;
+    st.items.forEach(function(it){
+      it.tr=it.tr||{};
+      if(it.tr[lang]!==undefined)return;
+      var key=trKey(lang,it.title);
+      try{var cached=localStorage.getItem(key);if(cached!==null){it.tr[lang]=cached;return;}}catch(e){}
+      if(trInFlight[key])return;trInFlight[key]=1;
+      var url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(it.title.slice(0,480))+'&langpair='+encodeURIComponent(pair);
+      var ctl=new AbortController();setTimeout(function(){ctl.abort();},9000);
+      fetch(PROXY+encodeURIComponent(url),{signal:ctl.signal}).then(function(r){
+        if(!r.ok)throw new Error(r.status);return r.json();
+      }).then(function(d){
+        var t=d&&d.responseData&&d.responseData.translatedText;
+        if(t&&!/QUERY LENGTH LIMIT|INVALID|MYMEMORY WARNING/i.test(t)){
+          it.tr[lang]=t;
+          try{localStorage.setItem(key,t);}catch(e){}
+        }else it.tr[lang]='';
+        renderNews();
+      }).catch(function(){it.tr[lang]='';renderNews();});
+    });
+  });
+}
+var newsLoaded=false;
+function loadNews(){
+  if(newsLoaded)return;newsLoaded=true;
+  NEWS_SOURCES.forEach(function(src){
+    var cacheKey='cegepNews_'+src.id;
+    try{
+      var c=JSON.parse(sessionStorage.getItem(cacheKey)||'null');
+      if(c&&Date.now()-c.ts<30*60*1000){newsState[src.id]={status:'ok',items:c.items};renderNews();translateItems();return;}
+    }catch(e){}
+    newsState[src.id]={status:'loading',items:[]};renderNews();
+    var ctl=new AbortController();setTimeout(function(){ctl.abort();},9000);
+    fetch(PROXY+encodeURIComponent(src.url),{signal:ctl.signal}).then(function(r){
+      if(!r.ok)throw new Error(r.status);return r.text();
+    }).then(function(html){
+      var items=parseNews(html,src);
+      newsState[src.id]={status:items.length?'ok':'fail',items:items};
+      if(items.length){try{sessionStorage.setItem(cacheKey,JSON.stringify({ts:Date.now(),items:items}));}catch(e){}}
+      renderNews();translateItems();
+    }).catch(function(){newsState[src.id]={status:'fail',items:[]};renderNews();});
+  });
+}
 /* live SRAM dates via proxy; parse French dates, fall back silently */
 function fetchLiveDates(){
   var ctl=new AbortController();setTimeout(function(){ctl.abort();},6000);
@@ -373,7 +520,7 @@ fetch('data.json').then(function(r){return r.json();}).then(function(d){
   }
   sel.value=YEAR;
   sel.onchange=function(){YEAR=+sel.value;applyLang();};
-  applyLang();fetchLiveDates();
+  applyLang();fetchLiveDates();loadNews();
 });
 </script>
 </body>
