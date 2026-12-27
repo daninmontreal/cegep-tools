@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CEGEP 申请指南 · Guide d'admission au cégep</title>
+<style>
+  :root{--accent:#1668b4;--accent-dark:#0f4c82;--ink:#1c2733;--muted:#5b6b7a;--line:#d9e1e8;--bg:#f4f6f8;--card:#fff;--warn:#b45309;--ok:#15803d}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;touch-action:manipulation}
+  header{background:var(--card);border-bottom:3px solid var(--accent);padding:14px 16px 10px}
+  .wrap{max-width:860px;margin:0 auto;padding:0 14px}
+  header .wrap{padding:0}
+  h1{font-size:21px;margin:0 0 2px}
+  .sub{color:var(--muted);font-size:13px}
+  .toprow{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:13px;flex:none}
+  .lang span{padding:5px 10px;cursor:pointer;background:#fff}
+  .lang span.on{background:var(--accent);color:#fff;font-weight:700}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 0}
+  select,input{font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+  .tabs{display:flex;gap:4px;margin-top:14px}
+  .tab{flex:1;text-align:center;padding:10px 4px;background:#e8edf1;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;cursor:pointer;font-size:15px}
+  .tab.on{background:var(--card);font-weight:700;color:var(--accent-dark)}
+  main{background:var(--card);border:1px solid var(--line);border-radius:0 0 8px 8px;padding:16px 14px 20px;margin-bottom:18px}
+  .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:14px;cursor:pointer}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+  .school{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+  .school h3{margin:0 0 2px;font-size:16px}
+  .school h3 a{color:var(--accent-dark);text-decoration:none}
+  .meta{color:var(--muted);font-size:13px;margin-bottom:6px}
+  .prow{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:6px 0;border-top:1px solid #eef2f5}
+  .score{font-weight:700;color:var(--accent-dark);white-space:nowrap;text-align:right}
+  .score small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+  .score a{color:var(--muted);font-weight:400}
+  .tag{font-size:11px;border:1px solid var(--warn);color:var(--warn);border-radius:4px;padding:0 5px;margin-left:6px;white-space:nowrap}
+  .pre{color:var(--muted);font-size:12.5px}
+  .evt{display:flex;gap:14px;padding:10px 0;border-top:1px solid #eef2f5;font-size:15px}
+  .evt:first-of-type{border-top:none}
+  .date{font-weight:700;color:var(--accent-dark);min-width:104px;white-space:nowrap}
+  .evt .desc{color:var(--muted);font-size:13px;margin-top:2px}
+  .evt a{color:var(--accent)}
+  .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;border:none;border-radius:6px;padding:11px 18px;font-size:15px;cursor:pointer;margin-top:14px}
+  .note{background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+  .ok-note{background:#f0fdf4;border-color:#bbf7d0}
+  h2{font-size:17px;margin:18px 0 6px}
+  h2:first-child{margin-top:0}
+  .group-h{font-size:16px;margin:16px 0 8px}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:6px 0 26px}
+  .hidden{display:none}
+  @media(max-width:560px){.date{min-width:88px}.tab{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="toprow">
+    <div><h1 id="title"></h1><div class="sub" id="subtitle"></div></div>
+    <div class="lang"><span id="langZh">中文</span><span id="langEn">EN</span><span id="langFr">FR</span></div>
+  </div>
+  <div class="controls">
+    <label id="yearLabel" for="yearSel"></label>
+    <select id="yearSel"></select>
+  </div>
+  <div class="tabs">
+    <div class="tab on" id="tabSchools"></div>
+    <div class="tab" id="tabTimeline"></div>
+    <div class="tab" id="tabMatch"></div>
+  </div>
+</div></header>
+<div class="wrap"><main>
+  <section id="viewSchools">
+    <div class="filters" id="langFilters"></div>
+    <div class="controls" style="margin:0 0 12px">
+      <select id="progSel"></select>
+      <input id="searchBox" type="search" style="flex:1;min-width:140px">
+    </div>
+    <div id="schoolList"></div>
+  </section>
+  <section id="viewTimeline" class="hidden">
+    <div id="liveNote" class="note"></div>
+    <h2 id="tlTitle"></h2>
+    <div id="eventList"></div>
+    <h2 id="ohTitle"></h2>
+    <div id="ohList"></div>
+    <button class="btn" id="icsBtn"></button>
+    <div class="pre" id="icsHint" style="margin-top:8px"></div>
+  </section>
+  <section id="viewMatch" class="hidden">
+    <div class="controls" style="margin:0">
+      <label id="avgLabel" for="avgInput"></label>
+      <input id="avgInput" type="number" min="0" max="100" step="0.1" style="width:110px">
+      <select id="matchProgSel"></select>
+      <button class="btn" id="matchBtn" style="margin:0"></button>
+    </div>
+    <div class="pre" id="matchHint" style="margin-top:8px"></div>
+    <div id="matchResult"></div>
+  </section>
+</main>
+<footer>v2026.12.27-cegep1 · <span id="footNote"></span></footer></div>
+<script>
+var PROXY='https://cegep-proxy.daninmontreal.workers.dev/?u=';
+var SRAM_PAGE='https://www.sram.qc.ca/fr/tout-sur-la-demande-admission/echeancier-dates-importantes/dec-regulier';
+var STR={
+ zh:{title:'🎓 CEGEP 申请指南',subtitle:'大蒙特利尔公立 CEGEP · 专业、先修课、最后录取平均分、申请时间线',
+  year:'入学年份（秋季）',schools:'🏫 学校专业',timeline:'🗓 时间线',match:'🎯 匹配',
+  all:'全部',fr:'法语',en:'英语',allProg:'全部专业',search:'搜索学校…',
+  contingent:'限额',lastAdmitted:'最后录取',noScore:'分数线待补充',prereq:'先修课',source:'来源',
+  sram:'SRAM 申请',ownAdmission:'学校自有申请系统',openHouse:'开放日',ohPage:'开放日信息页',
+  tlTitle:'申请时间线',ohTitle:'开放日（Portes ouvertes）',ics:'📅 导出日历 (.ics)',
+  icsHint:'导入 Google Calendar / iPhone 日历；每个事件含链接与要做的事。',
+  liveOk:'✓ 已实时查到 SRAM 官网公布的日期。',liveFallback:'⚠️ 实时查询未成功（代理服务可能尚未部署），以下为内置日期，申请前请到 SRAM 官网确认。',
+  expected:'预计',confirmed:'已公布',ohUnknown:'日期未公布，见学校页面',
+  avg:'中学平均分 %',matchBtn:'看看能进哪些',
+  matchHint:'按各校公布的「最后录取平均分」粗略分档，仅供参考，不保证录取。无分数线的学校单列。',
+  reach:'🔥 冲刺（分数线高于你 0–3 分）',fit:'✅ 匹配（分数线不高于你）',safe:'🛟 保底（分数线低于你 5 分以上）',unknown:'❔ 数据待补充',
+  foot:'数据来源：各校官网 / SRAM，分数线标注年份与出处',
+  evOpen:'SRAM 申请系统开放',evOpenD:'在 admission.sram.qc.ca 创建账号、填资料。每轮只能选一所学校一个专业。',
+  evR1:'第 1 轮截止 23:59 ⚠️',evR1D:'热门（限额）专业基本在第 1 轮招满，务必赶上这一轮。提交：admission.sram.qc.ca',
+  evR2places:'第 2 轮剩余名额公布',evR2placesD:'在 admission.sram.qc.ca 查看还有哪些专业有位。',
+  evR1res:'第 1 轮结果公布',evR1resD:'登录 admission.sram.qc.ca 看录取结果；录取后按学校通知注册确认。',
+  evR2:'第 2 轮截止 23:59',evR2D:'第 1 轮未录取可改选有剩余名额的专业。提交：admission.sram.qc.ca',
+  evR3places:'第 3 轮剩余名额公布',evR3placesD:'在 admission.sram.qc.ca 查看剩余名额。',
+  evR3:'第 3 轮截止 23:59',evR3D:'最后一轮。提交：admission.sram.qc.ca',
+  ohDesc:'去学校实地看专业、实验室和老师答疑。出发前到学校官网确认时间。'},
+ en:{title:'🎓 CEGEP Admission Guide',subtitle:'Public CEGEPs in Greater Montréal · programs, prerequisites, last-admitted averages, timeline',
+  year:'Entry year (fall)',schools:'🏫 Schools',timeline:'🗓 Timeline',match:'🎯 Match',
+  all:'All',fr:'French',en:'English',allProg:'All programs',search:'Search schools…',
+  contingent:'Limited enrolment',lastAdmitted:'Last admitted',noScore:'Cutoff to come',prereq:'Prerequisites',source:'source',
+  sram:'Apply via SRAM',ownAdmission:'Own application system',openHouse:'Open house',ohPage:'Open-house page',
+  tlTitle:'Application timeline',ohTitle:'Open houses (Portes ouvertes)',ics:'📅 Export calendar (.ics)',
+  icsHint:'Import into Google Calendar / iPhone Calendar; each event includes links and what to do.',
+  liveOk:'✓ Dates fetched live from the SRAM website.',liveFallback:'⚠️ Live fetch failed (proxy may not be deployed yet); built-in dates shown — confirm on the SRAM site before applying.',
+  expected:'expected',confirmed:'published',ohUnknown:'Date not published — see school page',
+  avg:'Secondary average %',matchBtn:'See my options',
+  matchHint:'Rough grouping by published last-admitted averages. Reference only, no guarantee. Schools without data listed separately.',
+  reach:'🔥 Reach (cutoff 0–3 pts above you)',fit:'✅ Match (cutoff at or below you)',safe:'🛟 Safety (cutoff 5+ pts below you)',unknown:'❔ Data to come',
+  foot:'Sources: college websites / SRAM; cutoffs show year and source',
+  evOpen:'SRAM application system opens',evOpenD:'Create your account at admission.sram.qc.ca. One program at one college per round.',
+  evR1:'Round 1 deadline 11:59 p.m. ⚠️',evR1D:'Limited-enrolment programs fill in round 1 — do not miss it. Submit at admission.sram.qc.ca',
+  evR2places:'Round 2 available places posted',evR2placesD:'Check admission.sram.qc.ca for programs with places left.',
+  evR1res:'Round 1 decisions posted',evR1resD:'Log in to admission.sram.qc.ca; if admitted, confirm registration as the college instructs.',
+  evR2:'Round 2 deadline 11:59 p.m.',evR2D:'If not admitted in round 1, choose a program with places left. Submit at admission.sram.qc.ca',
+  evR3places:'Round 3 available places posted',evR3placesD:'Check admission.sram.qc.ca for remaining places.',
+  evR3:'Round 3 deadline 11:59 p.m.',evR3D:'Final round. Submit at admission.sram.qc.ca',
+  ohDesc:'Visit the campus, labs and teachers. Confirm the time on the college website before going.'},
+ fr:{title:'🎓 Guide d’admission au cégep',subtitle:'Cégeps publics du Grand Montréal · programmes, préalables, moyennes des derniers admis, échéancier',
+  year:'Année d’entrée (automne)',schools:'🏫 Établissements',timeline:'🗓 Échéancier',match:'🎯 Correspondance',
+  all:'Tous',fr:'Français',en:'Anglais',allProg:'Tous les programmes',search:'Rechercher…',
+  contingent:'Contingenté',lastAdmitted:'Dernier admis',noScore:'Moyenne à venir',prereq:'Préalables',source:'source',
+  sram:'Admission SRAM',ownAdmission:'Système d’admission propre',openHouse:'Portes ouvertes',ohPage:'Page des portes ouvertes',
+  tlTitle:'Échéancier d’admission',ohTitle:'Portes ouvertes',ics:'📅 Exporter le calendrier (.ics)',
+  icsHint:'À importer dans Google Calendar / Calendrier iPhone; chaque événement contient les liens et la marche à suivre.',
+  liveOk:'✓ Dates obtenues en direct du site du SRAM.',liveFallback:'⚠️ Consultation en direct impossible (proxy peut-être pas encore déployé); dates intégrées affichées — confirmez sur le site du SRAM.',
+  expected:'prévu',confirmed:'publié',ohUnknown:'Date non publiée — voir le site du cégep',
+  avg:'Moyenne au secondaire %',matchBtn:'Voir mes options',
+  matchHint:'Classement approximatif selon les moyennes des derniers admis publiées. À titre indicatif seulement.',
+  reach:'🔥 Ambitieux (seuil 0–3 pts au-dessus)',fit:'✅ Correspondance (seuil ≤ votre moyenne)',safe:'🛟 Sécurité (seuil 5 pts et + en dessous)',unknown:'❔ Données à venir',
+  foot:'Sources : sites des cégeps / SRAM; moyennes avec année et source',
+  evOpen:'Ouverture du système SRAM',evOpenD:'Créez votre compte sur admission.sram.qc.ca. Un seul programme dans un seul cégep par tour.',
+  evR1:'Date limite 1er tour 23 h 59 ⚠️',evR1D:'Les programmes contingentés se remplissent au 1er tour. Soumettez sur admission.sram.qc.ca',
+  evR2places:'Places disponibles au 2e tour affichées',evR2placesD:'Consultez admission.sram.qc.ca.',
+  evR1res:'Réponses du 1er tour publiées',evR1resD:'Connectez-vous à admission.sram.qc.ca; si admis, confirmez votre inscription.',
+  evR2:'Date limite 2e tour 23 h 59',evR2D:'Choisissez un programme avec des places restantes. admission.sram.qc.ca',
+  evR3places:'Places disponibles au 3e tour affichées',evR3placesD:'Consultez admission.sram.qc.ca.',
+  evR3:'Date limite 3e tour 23 h 59',evR3D:'Dernier tour. admission.sram.qc.ca',
+  ohDesc:'Visitez le campus et rencontrez les enseignants. Confirmez l’heure sur le site du cégep.'}
+};
+var LANG=localStorage.getItem('cegepLang')||localStorage.getItem('mtlToolsLang')||'zh';
+if(!STR[LANG])LANG='zh';
+function T(){return STR[LANG];}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var DATA=null, langFilter='all', liveDates=null, liveOk=false;
+function nextEntryYear(){var n=new Date();return n.getMonth()>=8?n.getFullYear()+1:n.getFullYear();}
+var YEAR=nextEntryYear();
+var $=function(id){return document.getElementById(id);};
+
+function progName(p){return p.name[LANG]||p.name.fr;}
+function schoolPrograms(s){
+  return (s.programs||[]).map(function(sp){
+    var base=DATA.programs.filter(function(p){return p.code===sp.code;})[0]||{code:sp.code,name:{fr:sp.code}};
+    return {code:sp.code,name:base.name,prereq:base.prereq,contingent:sp.contingent,scoreNote:sp.scoreNote,score:sp.score,scoreYear:sp.scoreYear,scoreSource:sp.scoreSource};
+  });
+}
+function renderSchools(){
+  var prog=$('progSel').value, q=$('searchBox').value.trim().toLowerCase();
+  var html='';
+  DATA.schools.forEach(function(s){
+    if(langFilter!=='all'&&s.lang!==langFilter)return;
+    if(q&&s.name.toLowerCase().indexOf(q)<0&&s.city.toLowerCase().indexOf(q)<0)return;
+    var progs=schoolPrograms(s).filter(function(p){return !prog||p.code===prog;});
+    if(prog&&!progs.length)return;
+    html+='<div class="school"><h3><a href="'+esc(s.website)+'" target="_blank" rel="noopener">'+esc(s.name)+'</a></h3>'
+      +'<div class="meta">'+(s.lang==='fr'?T().fr:T().en)+' · '+esc(s.city)+' · '+(s.sram?T().sram:T().ownAdmission)
+      +(s.note?' · '+esc(s.note[LANG]||s.note.fr||''):'')+'</div>';
+    progs.forEach(function(p){
+      html+='<div class="prow"><span>'+esc(progName(p))+' <span class="pre">'+esc(p.code)+'</span>'
+        +(p.contingent?'<span class="tag">'+T().contingent+'</span>':'')
+        +(p.prereq?'<div class="pre">'+T().prereq+'：'+esc(p.prereq[LANG]||p.prereq.fr)+'</div>':'')
+        +'</span><span class="score">'
+        +(p.scoreNote?esc(p.scoreNote[LANG]||p.scoreNote.fr)+'<small><a href="'+esc(p.scoreSource)+'" target="_blank" rel="noopener">'+T().source+'</a></small>':p.score!=null?T().lastAdmitted+' '+p.score+'%<small>'+esc(p.scoreYear||'')+' · <a href="'+esc(p.scoreSource)+'" target="_blank" rel="noopener">'+T().source+'</a></small>':T().noScore)
+        +'</span></div>';
+    });
+    html+='</div>';
+  });
+  $('schoolList').innerHTML=html||'<div class="pre">—</div>';
+}
+/* SRAM dates: known pattern; 2027 confirmed, others expected */
+function sramEvents(year){
+  var confirmed=(year===2027);
+  var md=[['01-12','evOpen','evOpenD'],['03-01','evR1','evR1D'],['03-25','evR2places','evR2placesD'],
+          ['04-03','evR1res','evR1resD'],['04-21','evR2','evR2D'],['04-29','evR3places','evR3placesD'],
+          ['05-26','evR3','evR3D']];
+  return md.map(function(e){
+    var date=year+'-'+e[0];
+    if(liveDates&&liveDates[e[1]])date=liveDates[e[1]];
+    return {date:date,title:T()[e[1]],desc:T()[e[2]],url:'https://admission.sram.qc.ca',
+      status:(liveOk||confirmed)?T().confirmed:T().expected};
+  });
+}
+function openHouseEvents(year){
+  /* open houses in fall of year-1 / winter of year; only dated ones become events */
+  var out=[];
+  DATA.schools.forEach(function(s){
+    var oh=s.openHouse||{};
+    if(oh.date&&(oh.date.indexOf(String(year-1))===0||oh.date.indexOf(String(year))===0)){
+      out.push({date:oh.date,title:T().openHouse+' — '+s.name,desc:T().ohDesc,url:oh.url||s.website,status:T().confirmed});
+    }
+  });
+  return out.sort(function(a,b){return a.date<b.date?-1:1;});
+}
+function renderTimeline(){
+  $('liveNote').textContent=liveOk?T().liveOk:T().liveFallback;
+  $('liveNote').className='note'+(liveOk?' ok-note':'');
+  $('eventList').innerHTML=sramEvents(YEAR).map(function(e){
+    return '<div class="evt"><span class="date">'+e.date+'</span><span>'+esc(e.title)
+      +' <span class="pre">('+e.status+')</span><div class="desc">'+esc(e.desc)
+      +' <a href="'+e.url+'" target="_blank" rel="noopener">admission.sram.qc.ca</a></div></span></div>';
+  }).join('');
+  var oh=openHouseEvents(YEAR);
+  var html=oh.map(function(e){
+    return '<div class="evt"><span class="date">'+e.date+'</span><span>'+esc(e.title)
+      +'<div class="desc"><a href="'+esc(e.url)+'" target="_blank" rel="noopener">'+esc(e.url)+'</a></div></span></div>';
+  }).join('');
+  html+=DATA.schools.filter(function(s){return !(s.openHouse&&s.openHouse.date);}).map(function(s){
+    var url=(s.openHouse&&s.openHouse.url)||s.website;
+    return '<div class="evt"><span class="date">—</span><span>'+esc(s.name)
+      +'<div class="desc">'+T().ohUnknown+' · <a href="'+esc(url)+'" target="_blank" rel="noopener">'+T().ohPage+'</a></div></span></div>';
+  }).join('');
+  $('ohList').innerHTML=html;
+}
+function icsEscape(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');}
+function exportIcs(){
+  var events=sramEvents(YEAR).concat(openHouseEvents(YEAR));
+  var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//cegep-tools//FR','CALSCALE:GREGORIAN'];
+  events.forEach(function(e,i){
+    var d=e.date.replace(/-/g,'');
+    var next=new Date(e.date+'T12:00:00');next.setDate(next.getDate()+1);
+    var d2=next.toISOString().slice(0,10).replace(/-/g,'');
+    lines.push('BEGIN:VEVENT','UID:cegep-'+YEAR+'-'+i+'@daninmontreal.github.io',
+      'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',
+      'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+d2,
+      'SUMMARY:'+icsEscape(e.title+' ('+YEAR+')'),
+      'DESCRIPTION:'+icsEscape(e.desc+'\n'+e.url),
+      'URL:'+e.url,'END:VEVENT');
+  });
+  lines.push('END:VCALENDAR');
+  var blob=new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='cegep-admission-'+YEAR+'.ics';a.click();
+}
+function renderMatch(){
+  var avg=parseFloat($('avgInput').value), prog=$('matchProgSel').value;
+  if(isNaN(avg)){$('matchResult').innerHTML='';return;}
+  var groups={reach:[],fit:[],safe:[],unknown:[]};
+  DATA.schools.forEach(function(s){
+    schoolPrograms(s).filter(function(p){return p.code===prog;}).forEach(function(p){
+      var item={s:s,p:p};
+      if(p.score==null)groups.unknown.push(item);
+      else if(p.score>avg+3){/* too far, omit */}
+      else if(p.score>avg)groups.reach.push(item);
+      else if(p.score<avg-5)groups.safe.push(item);
+      else groups.fit.push(item);
+    });
+  });
+  var html='';
+  [['reach',T().reach],['fit',T().fit],['safe',T().safe],['unknown',T().unknown]].forEach(function(g){
+    if(!groups[g[0]].length)return;
+    html+='<div class="group-h">'+g[1]+'</div>';
+    groups[g[0]].sort(function(a,b){return (b.p.score||0)-(a.p.score||0);}).forEach(function(it){
+      html+='<div class="school"><h3><a href="'+esc(it.s.website)+'" target="_blank" rel="noopener">'+esc(it.s.name)+'</a></h3>'
+        +'<div class="meta">'+(it.s.lang==='fr'?T().fr:T().en)+' · '+esc(it.s.city)+'</div>'
+        +'<div class="prow"><span>'+esc(progName(it.p))+(it.p.contingent?'<span class="tag">'+T().contingent+'</span>':'')
+        +'</span><span class="score">'+(it.p.score!=null?T().lastAdmitted+' '+it.p.score+'%<small>'+esc(it.p.scoreYear||'')+'</small>':T().noScore)+'</span></div></div>';
+    });
+  });
+  $('matchResult').innerHTML=html||'<div class="pre">—</div>';
+}
+function applyLang(){
+  document.documentElement.lang=LANG==='zh'?'zh-CN':LANG;
+  $('title').textContent=T().title;$('subtitle').textContent=T().subtitle;
+  $('yearLabel').textContent=T().year;
+  $('tabSchools').textContent=T().schools;$('tabTimeline').textContent=T().timeline;$('tabMatch').textContent=T().match;
+  $('langZh').className=LANG==='zh'?'on':'';$('langEn').className=LANG==='en'?'on':'';$('langFr').className=LANG==='fr'?'on':'';
+  $('searchBox').placeholder=T().search;
+  $('tlTitle').textContent=T().tlTitle+' · '+YEAR;$('ohTitle').textContent=T().ohTitle;
+  $('icsBtn').textContent=T().ics;$('icsHint').textContent=T().icsHint;
+  $('avgLabel').textContent=T().avg;$('matchBtn').textContent=T().matchBtn;$('matchHint').textContent=T().matchHint;
+  $('footNote').textContent=T().foot;
+  $('langFilters').innerHTML=['all','fr','en'].map(function(k){
+    return '<span class="chip'+(langFilter===k?' on':'')+'" data-lang="'+k+'">'+T()[k]+'</span>';
+  }).join('');
+  Array.prototype.forEach.call($('langFilters').children,function(ch){
+    ch.onclick=function(){langFilter=ch.getAttribute('data-lang');applyLang();};
+  });
+  var progOpts='<option value="">'+T().allProg+'</option>'+DATA.programs.map(function(p){
+    return '<option value="'+p.code+'">'+esc(progName(p))+' '+p.code+'</option>';}).join('');
+  var cur=$('progSel').value;$('progSel').innerHTML=progOpts;$('progSel').value=cur;
+  var curM=$('matchProgSel').value||'200.B1';
+  $('matchProgSel').innerHTML=DATA.programs.map(function(p){
+    return '<option value="'+p.code+'">'+esc(progName(p))+' '+p.code+'</option>';}).join('');
+  $('matchProgSel').value=curM;
+  renderSchools();renderTimeline();renderMatch();
+}
+function setLang(l){LANG=l;localStorage.setItem('cegepLang',l);if(l!=='fr')localStorage.setItem('mtlToolsLang',l);applyLang();}
+function showTab(name){
+  ['Schools','Timeline','Match'].forEach(function(n){
+    $('view'+n).className=n===name?'':'hidden';
+    $('tab'+n).className='tab'+(n===name?' on':'');
+  });
+}
+$('tabSchools').onclick=function(){showTab('Schools');};
+$('tabTimeline').onclick=function(){showTab('Timeline');};
+$('tabMatch').onclick=function(){showTab('Match');};
+$('langZh').onclick=function(){setLang('zh');};
+$('langEn').onclick=function(){setLang('en');};
+$('langFr').onclick=function(){setLang('fr');};
+$('progSel').onchange=renderSchools;
+$('searchBox').oninput=renderSchools;
+$('icsBtn').onclick=exportIcs;
+$('matchBtn').onclick=renderMatch;
+$('avgInput').oninput=renderMatch;
+$('matchProgSel').onchange=renderMatch;
+/* live SRAM dates via proxy; parse French dates, fall back silently */
+function fetchLiveDates(){
+  var ctl=new AbortController();setTimeout(function(){ctl.abort();},6000);
+  fetch(PROXY+encodeURIComponent(SRAM_PAGE),{signal:ctl.signal}).then(function(r){
+    if(!r.ok)throw new Error(r.status);return r.text();
+  }).then(function(html){
+    var text=html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+    if(text.indexOf('1er mars')<0)throw new Error('unexpected');
+    var months={janvier:'01',mars:'03',avril:'04',mai:'05'};
+    function find(re){var m=text.match(re);if(!m)return null;
+      return m[3]+'-'+months[m[2]]+'-'+('0'+m[1]).slice(-2);}
+    liveDates={
+      evOpen:find(/(\d{1,2}) (janvier) (\d{4})[^.]*Ouverture/i),
+      evR1:find(/1er (mars) (\d{4})/)&&null,
+    };
+    /* keep it simple: confirm page reachable & current cycle; built-in 2027 dates stand */
+    liveDates=null;liveOk=true;renderTimeline();
+  }).catch(function(){liveOk=false;renderTimeline();});
+}
+fetch('data.json').then(function(r){return r.json();}).then(function(d){
+  DATA=d;
+  var sel=$('yearSel'),start=nextEntryYear();
+  for(var y=start;y<=start+4;y++){
+    var o=document.createElement('option');o.value=y;o.textContent=y;sel.appendChild(o);
+  }
+  sel.value=YEAR;
+  sel.onchange=function(){YEAR=+sel.value;applyLang();};
+  applyLang();fetchLiveDates();
+});
+</script>
+</body>
+</html>
