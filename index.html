@@ -66,6 +66,7 @@
   @media(max-width:560px){#schoolMap{height:420px}}
   .school.flash{outline:3px solid var(--accent);background:#eef6fd;transition:background .3s}
   .map-pop{font-size:14px;line-height:1.5}
+  .map-tip{font-size:13px;font-weight:600;padding:3px 8px}
   .map-pop a{color:var(--accent);font-weight:700;cursor:pointer}
   .casper-card{border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
   .casper-theme{font-size:12px;color:var(--accent-dark);font-weight:700;letter-spacing:.04em}
@@ -189,7 +190,7 @@
     <div class="pre" id="casperDisclaimer" style="margin-top:14px"></div>
   </section>
 </main>
-<footer>v2026.12.27-cegep10 · <span id="footNote"></span></footer></div>
+<footer>v2026.12.27-cegep11 · <span id="footNote"></span></footer></div>
 <script>
 var PROXY='https://cegep-proxy.daninmontreal.workers.dev/?u=';
 var SRAM_PAGE='https://www.sram.qc.ca/fr/tout-sur-la-demande-admission/echeancier-dates-importantes/dec-regulier';
@@ -385,6 +386,7 @@ function initMap(){
         +(s.address?'<br>'+esc(s.address):'')
         +'<br>'+n+' '+T().progsCount
         +'<br><a data-detail="'+esc(s.name)+'">'+T().details+'</a></div>');
+      m.bindTooltip(esc(s.name),{permanent:false,direction:'top',offset:[0,-24],opacity:0.95,className:'map-tip'});
       m.on('popupopen',function(e){
         var a=e.popup.getElement().querySelector('[data-detail]');
         if(a)a.onclick=function(){gotoSchool(s.name);};
